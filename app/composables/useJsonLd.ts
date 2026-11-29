@@ -47,7 +47,7 @@ export function useOrganizationJsonLd() {
           '@type': 'ContactPoint',
           telephone: p.href.replace('tel:', ''),
           contactType: 'customer service',
-          areaServed: 'CO',
+          areaServed: ['CO', 'GT', 'SV', 'NI', 'CR', '419'],
           availableLanguage: ['es', 'en'],
         })),
         address: {
@@ -63,6 +63,7 @@ export function useOrganizationJsonLd() {
         areaServed: [
           { '@type': 'Country', name: 'Colombia' },
           ...presence.countries.map((c) => ({ '@type': 'Country', name: tr(c.name) })),
+          { '@type': 'Place', name: tr({ es: 'Latinoamérica', en: 'Latin America' }) },
         ],
         knowsAbout: [
           tr({ es: 'Auditoría empresarial', en: 'Business auditing' }),
@@ -111,7 +112,11 @@ export function useServiceJsonLd(service: ServiceLine, sitePath: string) {
     description: tr(service.seo.description),
     url: `${siteUrl}${path}`,
     provider: { '@id': org },
-    areaServed: { '@type': 'Country', name: 'Colombia' },
+    areaServed: [
+      { '@type': 'Country', name: 'Colombia' },
+      ...presence.countries.map((c) => ({ '@type': 'Country', name: tr(c.name) })),
+      { '@type': 'Place', name: tr({ es: 'Latinoamérica', en: 'Latin America' }) },
+    ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: tr(service.name),

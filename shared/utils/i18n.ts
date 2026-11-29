@@ -9,8 +9,8 @@ export type Lang = (typeof langs)[number]
 /** One value in each language of the site (a text, a list of texts, an object). */
 export type Loc<V = string> = Record<Lang, V>
 
-/** BCP 47 tag per language, for `lang`, dates and schema.org. */
-export const langTag: Record<Lang, string> = { es: 'es-CO', en: 'en-US' }
+/** BCP 47 tag per language, for `lang`, dates, hreflang and schema.org (not locked to one country). */
+export const langTag: Record<Lang, string> = { es: 'es', en: 'en' }
 
 /** Open Graph locale per language. */
 export const ogLocale: Record<Lang, string> = { es: 'es_CO', en: 'en_US' }

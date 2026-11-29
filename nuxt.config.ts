@@ -187,8 +187,8 @@ export default defineNuxtConfig({
   // language. No automatic redirect by browser language: the visitor chooses.
   i18n: {
     locales: [
-      { code: 'es', language: 'es-CO', name: 'Español' },
-      { code: 'en', language: 'en-US', name: 'English' },
+      { code: 'es', language: 'es', name: 'Español' },
+      { code: 'en', language: 'en', name: 'English' },
     ],
     defaultLocale: 'es',
     strategy: 'prefix_except_default',
