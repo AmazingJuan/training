@@ -50,4 +50,20 @@ export default defineNuxtPlugin(() => {
 
   if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 })
   else setTimeout(load, 2000)
+
+  // Measure high-intent contact clicks (WhatsApp, phone, email) across the site.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest?.('a[href]')
+    if (!link) return
+    const href = link.getAttribute('href') ?? ''
+    if (href.startsWith('https://wa.me/')) {
+      trackEvent('contact_whatsapp', { link_url: href, page_path: location.pathname })
+    }
+    else if (href.startsWith('tel:')) {
+      trackEvent('contact_phone', { link_url: href, page_path: location.pathname })
+    }
+    else if (href.startsWith('mailto:')) {
+      trackEvent('contact_email', { link_url: href.split('?')[0] ?? href, page_path: location.pathname })
+    }
+  }, { passive: true })
 })

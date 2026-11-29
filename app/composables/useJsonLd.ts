@@ -146,6 +146,13 @@ export function useCoursesJsonLd(list: Course[]) {
         '@type': 'CourseInstance',
         courseMode: 'Online',
         courseWorkload: `PT${c.hours}H`,
+        organizer: { '@id': org },
+      },
+      offers: {
+        '@type': 'Offer',
+        category: 'Paid',
+        availability: 'https://schema.org/InStock',
+        url: `${siteUrl}${localePath(`/cursos-y-formaciones/${c.slug}`)}`,
       },
     })),
   })

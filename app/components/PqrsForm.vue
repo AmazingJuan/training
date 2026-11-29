@@ -186,6 +186,7 @@ async function submit() {
   status.value = 'sending'
   try {
     await $fetch('/api/pqrs', { method: 'POST', body: form })
+    trackEvent('generate_lead', { form_name: 'pqrs', lead_type: form.tipo })
     status.value = 'sent'
     await nextTick()
     done.value?.focus()
