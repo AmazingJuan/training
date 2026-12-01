@@ -133,17 +133,28 @@
     text-wrap: pretty;
   }
 
-  /* All text justified (Acta MC7, 19 Nov 2026), header and footer included.
-     Hyphenation, from the page language, keeps the word spacing even on narrow
-     screens; headings keep whole words. Only one-line labels set their own
-     alignment (centred under a logo or a chip), where justifying would just
-     push them to the left. */
+  /* All running text justified (Acta MC7, 19 Nov 2026), header and footer
+     included. Hyphenation, from the page language, keeps the word spacing even
+     on narrow screens; the limits stop it from splitting short words.
+     Headings, titles and captions (h1–h6, figcaption and the BEM __title /
+     __name / __label / __role / __caption / __lede / __summary elements: card
+     names and summaries, news headlines, chips, job titles, photo captions,
+     one-sentence ledes) align to the start: they run two or three lines at
+     most and justifying them opens wide gaps. Only one-line labels set their
+     own alignment (centred under a logo or a chip). */
   body {
     text-align: justify;
   }
 
   p, li, dd, dt, td, th, blockquote, figcaption, label, legend {
     hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+
+  h1, h2, h3, h4, h5, h6, figcaption,
+  :where([class*='__title'], [class*='__name'], [class*='__label'], [class*='__navlabel'], [class*='__role'],
+    [class*='__caption'], [class*='__lede'], [class*='__summary']) {
+    text-align: start;
   }
 
   /* A long word in large type breaks rather than overflow at 320 px with
