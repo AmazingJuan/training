@@ -153,15 +153,20 @@ export const principles: { name: Loc, text: Loc }[] = [
   { name: { es: 'Sostenibilidad', en: 'Sustainability' }, text: { es: 'Mantenemos el equilibrio empresarial entre la gestión de la seguridad y salud en el trabajo, los grupos de interés y la rentabilidad.', en: 'We maintain a business balance between occupational health and safety management, our stakeholders and profitability.' } },
 ]
 
-/** Source: footer "Convenios" image on every page. */
-export const agreements = ['Universidad de Medellín', 'Cámara de Comercio de Bogotá'] as const
+/** National-scope agreements only (Acta MC7, 19 Nov 2026; the Universidad de Medellín agreement ended). */
+export const agreements = [
+  'Cámara de Comercio de Bogotá',
+  'Cámara de Comercio de Medellín',
+  'Cámara de Comercio de Risaralda',
+  'Cámara de Comercio de Bucaramanga',
+  'Cámara de Comercio de Barranquilla',
+] as const
 
 export interface Person {
   slug: string
   /**
-   * Standard form for everyone: full given names and both surnames, with
-   * capitals and accents (from /empresa/equipo/; John Fredy's second surname
-   * as signed on the SST license and the hygiene regulations).
+   * Standard form for everyone (Acta MC7, 19 Nov 2026): given names, first surname
+   * and the initial of the second surname with a full stop.
    */
   name: string
   role: Loc
@@ -190,11 +195,11 @@ export const network = {
   members: [] as Person[],
 }
 
-/** Source: /empresa/equipo/ (portraits from the same page, re-cropped to one standard). */
+/** Order agreed in Acta MC7 (19 Nov 2026). Portraits re-cropped to one standard. */
 export const team: Person[] = [
   {
     slug: 'nancy-rodriguez',
-    name: 'Nancy Liliana Rodríguez Vásquez',
+    name: 'Nancy Liliana Rodríguez V.',
     role: { es: 'Gerente', en: 'General Manager' },
     photo: '/images/equipo/nancy-rodriguez-2026.jpg',
     profile: {
@@ -204,7 +209,7 @@ export const team: Person[] = [
   },
   {
     slug: 'john-fredy-moreno',
-    name: 'John Fredy Moreno Velásquez',
+    name: 'John Fredy Moreno V.',
     role: { es: 'Asesor experto', en: 'Senior Advisor' },
     photo: '/images/equipo/john-fredy-moreno.jpg',
     profile: {
@@ -214,7 +219,7 @@ export const team: Person[] = [
   },
   {
     slug: 'elsy-quintero',
-    name: 'Elsy Amparo Quintero López',
+    name: 'Elsy Amparo Quintero L.',
     role: { es: 'Directora administrativa y financiera', en: 'Administrative and Financial Director' },
     photo: '/images/equipo/elsy-quintero.jpg',
     profile: {
@@ -223,8 +228,18 @@ export const team: Person[] = [
     },
   },
   {
+    slug: 'daniela-palacio',
+    name: 'Daniela Palacio M.',
+    role: { es: 'Profesional administrativa', en: 'Administrative Professional' },
+    photo: '/images/equipo/daniela-palacio.jpg',
+    profile: {
+      es: 'Presta apoyo administrativo a todas las unidades estratégicas: logística de los servicios, trámites legales y documentales, bases de datos, PQRS y gestión comercial.',
+      en: 'Provides administrative support to all strategic business units: service logistics, legal and document procedures, databases, requests and complaints, and sales management.',
+    },
+  },
+  {
     slug: 'jesica-garcia',
-    name: 'Jessica María García Vélez',
+    name: 'Jessica María García V.',
     role: { es: 'Profesional de aseguramiento del modelo de gestión', en: 'Management Model Assurance Professional' },
     photo: '/images/equipo/jesica-garcia.jpg',
     profile: {
@@ -234,7 +249,7 @@ export const team: Person[] = [
   },
   {
     slug: 'angela-manrique',
-    name: 'Ángela María Manrique Patiño',
+    name: 'Ángela María Manrique P.',
     role: { es: 'Profesional de gestión del conocimiento', en: 'Knowledge Management Professional' },
     photo: '/images/equipo/angela-manrique.jpg',
     profile: {
@@ -244,22 +259,12 @@ export const team: Person[] = [
   },
   {
     slug: 'christian-correa',
-    name: 'Christian Felipe Correa Arroyave',
+    name: 'Christian Felipe Correa A.',
     role: { es: 'Profesional de innovación', en: 'Innovation Professional' },
     photo: '/images/equipo/christian-correa-2026.jpg',
     profile: {
       es: 'Como profesional de innovación, contribuyo al fortalecimiento de las relaciones con los grupos de interés y al cumplimiento de los objetivos estratégicos de la organización. Mi labor se enfoca en identificar oportunidades de negocio, promover la innovación en los servicios y desarrollar iniciativas que transformen necesidades en soluciones. Asimismo, fomento la investigación, el desarrollo de nuevas ideas y la implementación de buenas prácticas que fortalezcan la capacidad de innovación del equipo y contribuyan a la mejora continua de los procesos empresariales.',
       en: 'As innovation professional, I help strengthen relationships with stakeholders and achieve the organization’s strategic objectives. My work focuses on identifying business opportunities, promoting innovation in our services and developing initiatives that turn needs into solutions. I also encourage research, the development of new ideas and the adoption of good practices that strengthen the team’s capacity for innovation and contribute to the continual improvement of business processes.',
-    },
-  },
-  {
-    slug: 'daniela-palacio',
-    name: 'Daniela Palacio Moreno',
-    role: { es: 'Profesional administrativa', en: 'Administrative Professional' },
-    photo: '/images/equipo/daniela-palacio.jpg',
-    profile: {
-      es: 'Presta apoyo administrativo a todas las unidades estratégicas: logística de los servicios, trámites legales y documentales, bases de datos, PQRS y gestión comercial.',
-      en: 'Provides administrative support to all strategic business units: service logistics, legal and document procedures, databases, requests and complaints, and sales management.',
     },
   },
 ]

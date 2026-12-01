@@ -4,7 +4,7 @@ import { company, certifications, agreements, dataPolicy } from '~/data/company'
 import { primaryNav, secondaryNav, contactNav } from '~/data/navigation'
 
 const year = new Date().getFullYear()
-const { tr } = useLang()
+const { tr, list } = useLang()
 const copy = {
   directions: { es: 'Cómo llegar', en: 'Get directions' },
   maps: { es: '(abre Google Maps)', en: '(opens Google Maps)' },
@@ -17,7 +17,6 @@ const copy = {
   top: { es: 'Volver arriba', en: 'Back to top' },
   newTab: { es: '(se abre en una pestaña nueva)', en: '(opens in a new tab)' },
   whatsapp: { es: 'Escribir por WhatsApp', en: 'Message us on WhatsApp' },
-  and: { es: ' y ', en: ' and ' },
   cookies: { es: 'Política de cookies', en: 'Cookie policy' },
 } satisfies Record<string, Loc>
 // Break the long address only after the @, never inside the domain.
@@ -89,7 +88,7 @@ function toTop() {
         <p class="meta__muted">{{ certifications.map((c) => c.code).join(', ') }}</p>
         <NuxtLinkLocale to="/empresa/sistema-de-gestion-integrado" class="meta__sgi">{{ tr(copy.sgi) }}</NuxtLinkLocale>
         <h2 class="footer__label meta__gap">{{ tr(copy.agreements) }}</h2>
-        <p class="meta__muted">{{ agreements.join(tr(copy.and)) }}</p>
+        <p class="meta__muted">{{ list(agreements) }}</p>
       </div>
     </div>
 

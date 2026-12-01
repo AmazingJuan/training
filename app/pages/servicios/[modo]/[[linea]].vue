@@ -102,8 +102,8 @@ usePageSeo(line
   : {
       title: tr(modeTitles[modeId]),
       description: lang.value === 'en'
-        ? `${tr(mode.summary)} ${total} services in five lines.`
-        : `${tr(mode.summary)} ${total} servicios en cinco líneas.`,
+        ? `${tr(mode.summary)} ${total} services in ${services.length} lines.`
+        : `${tr(mode.summary)} ${total} servicios en ${services.length} líneas.`,
     })
 </script>
 
@@ -475,7 +475,7 @@ usePageSeo(line
   text-decoration-thickness: 2px;
 }
 
-/* Phones: compact chips so all five lines fit in two rows above the list. */
+/* Phones: compact chips so every line fits in two rows above the list. */
 @media (width < 64rem) {
   .lines__title {
     margin-bottom: 0.5rem;

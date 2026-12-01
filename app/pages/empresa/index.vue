@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { purpose, values, principles, agreements, sgiDocuments, presence } from '~/data/company'
 
-const { tr, lang } = useLang()
+const { tr, lang, list } = useLang()
 usePageSeo({
   title: tr({ es: 'Quiénes somos', en: 'About us' }),
   description: tr({
@@ -36,7 +36,6 @@ const copy = {
   values: { es: 'Valores', en: 'Values' },
   principles: { es: 'Principios', en: 'Principles' },
   agreements: { es: 'Convenios', en: 'Agreements' },
-  and: { es: ' y ', en: ' and ' },
   rules: { es: 'Reglamento', en: 'Regulations' },
   presence: { es: 'Presencia nacional e internacional', en: 'National and international presence' },
   map: { es: 'Ver el mapa de presencia', en: 'View the presence map' },
@@ -126,7 +125,7 @@ const copy = {
       <div class="frame grid-page agreements">
         <div class="agreements__col">
           <h2 id="convenios" class="subheading">{{ tr(copy.agreements) }}</h2>
-          <p class="lede">{{ agreements.join(tr(copy.and)) }}.</p>
+          <p class="lede">{{ list(agreements) }}.</p>
         </div>
         <div class="agreements__col">
           <h2 class="subheading">{{ tr(copy.rules) }}</h2>

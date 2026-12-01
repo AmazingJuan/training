@@ -1,7 +1,9 @@
 /**
  * Training programmes. Source: brochures linked from the home page and
- * /cursos-y-formaciones/ (2025 editions). Dates and prices belong to that
- * edition; the site shows them as the last published cohort, never as upcoming.
+ * /cursos-y-formaciones/ (2025 editions); modules and hours checked against the
+ * curricula in SharePoint (UEN Gestión del conocimiento / Malla Curricular:
+ * asset management updated April 2026, sustainability 2025). Dates belong to the
+ * 2025 edition; the site shows them as the last published cohort, never as upcoming.
  * Texts are bilingual (`Loc`); the programmes themselves are taught in Spanish.
  */
 
@@ -17,10 +19,11 @@ export interface Course {
   schedule: Loc
   lastCohort: Loc
   audience: Loc[]
-  modules: { title: Loc, goal: Loc }[]
+  modules: { title: Loc, goal: Loc, hours: number }[]
   /** Standard supplied to participants. */
   material: Loc
-  brochure: string
+  /** Brochure of the last edition; none while the company prepares a new one (Acta MC7). */
+  brochure?: string
   line?: string
   /** Search title (60 characters at most) and description, worded the way the program is searched. */
   seo: { title: Loc, description: Loc }
@@ -63,12 +66,12 @@ export const courses: Course[] = [
       { es: 'Coordinadores de sistemas de gestión, líderes de proceso y auditores', en: 'Management system coordinators, process leaders and auditors' },
     ],
     modules: [
-      { title: { es: 'Formulación del proyecto de implantación', en: 'Formulating the implementation project' }, goal: { es: 'Planificar la implantación de un sistema de gestión de activos.', en: 'Plan the implementation of an asset management system.' } },
-      { title: { es: 'Fundamentos de ISO 55001', en: 'ISO 55001 foundations' }, goal: { es: 'Comprender los conceptos y los requisitos generales de la norma.', en: 'Understand the standard’s concepts and general requirements.' } },
-      { title: { es: 'Planeación estratégica', en: 'Strategic planning' }, goal: { es: 'Elaborar el plan estratégico de gestión de activos (PEGA–SAMP).', en: 'Develop the strategic asset management plan (SAMP).' } },
-      { title: { es: 'Planeación táctica y operativa', en: 'Tactical and operational planning' }, goal: { es: 'Desplegar los objetivos estratégicos en los niveles táctico y operativo.', en: 'Cascade strategic objectives to the tactical and operational levels.' } },
-      { title: { es: 'Requisitos de la información', en: 'Information requirements' }, goal: { es: 'Asegurar la disponibilidad y la calidad de la información de los activos.', en: 'Ensure the availability and quality of asset information.' } },
-      { title: { es: 'Auditoría a sistemas de gestión de activos', en: 'Auditing asset management systems' }, goal: { es: 'Auditar según ISO 19011 e ISO/IEC 17021 y comprender la certificación de tercera parte.', en: 'Audit in accordance with ISO 19011 and ISO/IEC 17021, and understand third-party certification.' } },
+      { title: { es: 'Formulación del proyecto de implantación', en: 'Formulating the implementation project' }, goal: { es: 'Planificar la implantación de un sistema de gestión de activos.', en: 'Plan the implementation of an asset management system.' }, hours: 8 },
+      { title: { es: 'Fundamentos de ISO 55001', en: 'ISO 55001 foundations' }, goal: { es: 'Comprender los conceptos y los requisitos generales de la norma.', en: 'Understand the standard’s concepts and general requirements.' }, hours: 20 },
+      { title: { es: 'Planeación estratégica', en: 'Strategic planning' }, goal: { es: 'Elaborar el plan estratégico de gestión de activos (PEGA–SAMP).', en: 'Develop the strategic asset management plan (SAMP).' }, hours: 4 },
+      { title: { es: 'Planeación táctica y operativa', en: 'Tactical and operational planning' }, goal: { es: 'Desplegar los objetivos estratégicos en los niveles táctico y operativo.', en: 'Cascade strategic objectives to the tactical and operational levels.' }, hours: 40 },
+      { title: { es: 'Requisitos de la información', en: 'Information requirements' }, goal: { es: 'Asegurar la disponibilidad y la calidad de la información de los activos.', en: 'Ensure the availability and quality of asset information.' }, hours: 16 },
+      { title: { es: 'Auditoría a sistemas de gestión de activos', en: 'Auditing asset management systems' }, goal: { es: 'Auditar según ISO 19011 e ISO/IEC 17021 y comprender la certificación de tercera parte.', en: 'Audit in accordance with ISO 19011 and ISO/IEC 17021, and understand third-party certification.' }, hours: 30 },
     ],
     material: { es: 'Norma ISO 55001:2024 original', en: 'Original copy of ISO 55001:2024' },
     brochure: `${brochures}/diplomado-gestion-de-activos-2025.pdf`,
@@ -106,15 +109,14 @@ export const courses: Course[] = [
       { es: 'Coordinadores de sistemas de gestión, líderes de proceso y auditores', en: 'Management system coordinators, process leaders and auditors' },
     ],
     modules: [
-      { title: { es: 'Fundamentos de sostenibilidad', en: 'Sustainability foundations' }, goal: { es: 'Comprender sus principios, su evolución y su impacto actual.', en: 'Understand its principles, its development and its current impact.' } },
-      { title: { es: 'Gestión ambiental y riesgos', en: 'Environmental management and risk' }, goal: { es: 'Identificar y gestionar los riesgos ambientales.', en: 'Identify and manage environmental risks.' } },
-      { title: { es: 'Responsabilidad social y gobernanza', en: 'Social responsibility and governance' }, goal: { es: 'Implementar prácticas éticas en la organización.', en: 'Implement ethical practices within the organization.' } },
-      { title: { es: 'Integración de la sostenibilidad', en: 'Integrating sustainability' }, goal: { es: 'Incorporarla en la cultura organizacional y en el modelo de negocio.', en: 'Embed it in the organizational culture and business model.' } },
-      { title: { es: 'Huella de carbono: cuantificación de GEI', en: 'Carbon footprint: GHG quantification' }, goal: { es: 'Aplicar metodologías de cuantificación de emisiones.', en: 'Apply emissions quantification methodologies.' } },
-      { title: { es: 'Auditoría interna de huella de carbono', en: 'Carbon footprint internal audit' }, goal: { es: 'Planificar y ejecutar auditorías según ISO 14064 y GTC 19011.', en: 'Plan and conduct audits in accordance with ISO 14064 and GTC 19011.' } },
+      { title: { es: 'Fundamentos de sostenibilidad', en: 'Sustainability foundations' }, goal: { es: 'Comprender sus principios, su evolución y su impacto actual.', en: 'Understand its principles, its development and its current impact.' }, hours: 8 },
+      { title: { es: 'Gestión ambiental y riesgos', en: 'Environmental management and risk' }, goal: { es: 'Identificar y gestionar los riesgos ambientales.', en: 'Identify and manage environmental risks.' }, hours: 12 },
+      { title: { es: 'Responsabilidad social y gobernanza', en: 'Social responsibility and governance' }, goal: { es: 'Implementar prácticas éticas en la organización.', en: 'Implement ethical practices within the organization.' }, hours: 16 },
+      { title: { es: 'Integración de la sostenibilidad', en: 'Integrating sustainability' }, goal: { es: 'Incorporarla en la cultura organizacional y en el modelo de negocio.', en: 'Embed it in the organizational culture and business model.' }, hours: 16 },
+      { title: { es: 'Huella de carbono: cuantificación de GEI', en: 'Carbon footprint: GHG quantification' }, goal: { es: 'Aplicar metodologías de cuantificación de emisiones.', en: 'Apply emissions quantification methodologies.' }, hours: 20 },
+      { title: { es: 'Auditoría interna de huella de carbono', en: 'Carbon footprint internal audit' }, goal: { es: 'Planificar y ejecutar auditorías según ISO 14064 y GTC 19011.', en: 'Plan and conduct audits in accordance with ISO 14064 and GTC 19011.' }, hours: 20 },
     ],
     material: { es: 'Norma ISO 14064-1 original', en: 'Original copy of ISO 14064-1' },
-    brochure: `${brochures}/diplomado-sostenibilidad-2025.pdf`,
     line: 'hseq',
   },
 ]

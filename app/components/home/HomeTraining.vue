@@ -44,7 +44,7 @@ const hours = (h: number, n: number) => (lang.value === 'en' ? `${h} hours in ${
           <div class="course__actions">
             <UiButton :to="{ path: '/contacto', query: { asunto: 'formacion', programa: c.slug } }">{{ tr(copy.next) }}<span class="visually-hidden">: {{ tr(c.name) }}</span></UiButton>
             <NuxtLinkLocale :to="`/cursos-y-formaciones/${c.slug}`" class="link">{{ tr(copy.program) }}<span class="visually-hidden">: {{ tr(c.name) }}</span></NuxtLinkLocale>
-            <a :href="c.brochure" class="link course__pdf" target="_blank" rel="noopener">
+            <a v-if="c.brochure" :href="c.brochure" class="link course__pdf" target="_blank" rel="noopener">
               <Download aria-hidden="true" />{{ tr(copy.brochure) }}<span class="visually-hidden">: {{ tr(c.name) }}</span>
             </a>
           </div>

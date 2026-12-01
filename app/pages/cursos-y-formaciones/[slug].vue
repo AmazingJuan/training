@@ -49,7 +49,7 @@ useCoursesJsonLd([course])
       <UiEnrolment class="course__status" />
       <div class="course__actions">
         <UiButton :to="{ path: '/contacto', query: { asunto: 'formacion', programa: course.slug } }">{{ tr(copy.next) }}</UiButton>
-        <a :href="course.brochure" class="link course__pdf" target="_blank" rel="noopener"><Download aria-hidden="true" />{{ tr(copy.brochure) }}</a>
+        <a v-if="course.brochure" :href="course.brochure" class="link course__pdf" target="_blank" rel="noopener"><Download aria-hidden="true" />{{ tr(copy.brochure) }}</a>
       </div>
     </PageHeader>
 
@@ -80,7 +80,7 @@ useCoursesJsonLd([course])
             <li v-for="(m, n) in course.modules" :key="m.title.es" class="module">
               <span class="module__n" aria-hidden="true">{{ n + 1 }}</span>
               <div>
-                <p class="module__title">{{ tr(m.title) }}</p>
+                <p class="module__title">{{ tr(m.title) }} <span class="module__hours">· {{ m.hours }} h</span></p>
                 <p class="module__goal">{{ tr(m.goal) }}</p>
               </div>
             </li>
@@ -178,6 +178,13 @@ useCoursesJsonLd([course])
 .module__title {
   font-family: var(--font-display);
   font-weight: 600;
+}
+
+.module__hours {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--color-pizarra);
+  white-space: nowrap;
 }
 
 .module__goal {

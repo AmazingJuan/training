@@ -133,6 +133,14 @@
     text-wrap: pretty;
   }
 
+  /* Body text justified (Acta MC7, 19 Nov 2026). Hyphenation, from the page
+     language, keeps the word spacing even on narrow screens. Components that
+     centre or align their text set it in their own (more specific) styles. */
+  main p, main li {
+    text-align: justify;
+    hyphens: auto;
+  }
+
   /* A long word in large type breaks rather than overflow at 320 px with
      user text spacing (WCAG 1.4.10, 1.4.12). Only kicks in when a word alone
      is wider than its line. */

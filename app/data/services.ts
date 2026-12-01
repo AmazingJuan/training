@@ -1,8 +1,10 @@
 /**
  * Services, organised the way the company works: three strategic business
- * units (UEN) — auditoría, consultoría, formación — across five lines.
+ * units (UEN) — auditoría, consultoría, formación — across six lines.
  * Items come from the official portfolio PDFs linked on each
- * /portafolio-de-servicios/* page (March 2024 uploads), from /empresa/equipo/
+ * /portafolio-de-servicios/* page (March 2024 uploads), updated with the 2026
+ * portfolios in SharePoint (Imagen corporativa / Portafolio 2026: general,
+ * HSEQ, regulatory and energy efficiency), from /empresa/equipo/
  * (audit list) and from the news posts; each was assigned to the unit that
  * delivers it. Line slugs keep the current URLs.
  *
@@ -137,7 +139,7 @@ export const services: ServiceLine[] = [
             { es: 'Diagnóstico e implementación de NTC-ISO 9001', en: 'NTC-ISO 9001 gap analysis and implementation' },
             { es: 'Plataforma estratégica, indicadores y revisión por la dirección', en: 'Strategic framework, indicators and management review' },
             { es: 'Gestión de riesgos y oportunidades y estandarización de procesos', en: 'Risk and opportunity management and process standardization' },
-            { es: 'Implementación del MIPG según el Decreto 1499 de 2017', en: 'MIPG implementation under Decree 1499 of 2017' },
+            { es: 'Implementación del MIPG según el Decreto 1499 de 2017 y del MECI', en: 'MIPG implementation under Decree 1499 of 2017, and the MECI internal control model' },
             { es: 'Investigación, diseño e innovación (I+D+i)', en: 'Research, design and innovation (R&D&I)' },
             { es: 'Cumplimiento de RETIE y RETILAP', en: 'Compliance with RETIE and RETILAP' },
           ],
@@ -322,7 +324,8 @@ export const services: ServiceLine[] = [
             { es: 'Planes de inversión de los operadores de red (Resolución CREG 101 022 de 2022)', en: 'Network operators’ investment plans (CREG Resolution 101 022 of 2022)' },
             { es: 'Esquema de incentivos y compensaciones (CREG 015 de 2018, numeral 5.2.10)', en: 'Incentive and compensation scheme (CREG 015 of 2018, section 5.2.10)' },
             { es: 'Auditorías regulatorias según las resoluciones CREG 025 de 2013 y 097 de 2008', en: 'Regulatory audits under CREG resolutions 025 of 2013 and 097 of 2008' },
-            { es: 'Guía de ciberseguridad del C.N.O. (Acuerdo 1502 de 2021)', en: 'C.N.O. cybersecurity guideline (Agreement 1502 of 2021)' },
+            { es: 'Guía de ciberseguridad del C.N.O. (Acuerdo 1960 de 2025, que sustituye al 1502 de 2021)', en: 'C.N.O. cybersecurity guideline (Agreement 1960 of 2025, replacing Agreement 1502 of 2021)' },
+            { es: 'Evaluación de la administración, operación y mantenimiento (AOM)', en: 'Assessment of administration, operation and maintenance (AOM)' },
             { es: 'Proyectos aprobados por la UPME', en: 'Projects approved by UPME (the mining and energy planning unit)' },
           ],
         },
@@ -343,6 +346,21 @@ export const services: ServiceLine[] = [
             { es: 'Remuneración de la distribución de energía según CREG 015 de 2018', en: 'Electricity distribution remuneration under CREG 015 of 2018' },
             { es: 'Lineamientos de SST en el sector eléctrico (Resolución 5018 de 2019)', en: 'OHS guidelines for the electricity sector (Resolution 5018 of 2019)' },
             { es: 'Autogeneración a pequeña escala y generación distribuida', en: 'Small-scale self-generation and distributed generation' },
+          ],
+        },
+        {
+          area: { es: 'Interventoría', en: 'Technical supervision' },
+          items: [
+            { es: 'Supervisión de la ejecución técnica según el RETIE y la NTC 2050, con inspecciones en sitio', en: 'Supervision of technical execution under RETIE and NTC 2050, with on-site inspections' },
+            { es: 'Gestión del contrato, los cronogramas y los pagos, e informes y certificaciones de obra', en: 'Contract, schedule and payment management, and works reports and certifications' },
+          ],
+        },
+        {
+          area: { es: 'Evaluación de riesgos', en: 'Risk assessment' },
+          items: [
+            { es: 'Identificación de peligros en procesos, equipos y actividades', en: 'Hazard identification in processes, equipment and activities' },
+            { es: 'Análisis What-If, HAZOP y AMEF', en: 'What-If, HAZOP and FMEA analyses' },
+            { es: 'PHA, LOPA y gestión del riesgo según ISO 31000, con matriz de riesgos y plan de mitigación', en: 'PHA, LOPA and ISO 31000 risk management, with a risk matrix and mitigation plan' },
           ],
         },
       ],
@@ -367,7 +385,7 @@ export const services: ServiceLine[] = [
       { es: 'Resolución CREG 101 032 de 2022', en: 'CREG Resolution 101 032 of 2022' },
       { es: 'Resolución CREG 101 022 de 2022', en: 'CREG Resolution 101 022 of 2022' },
       { es: 'Resolución CREG 015 de 2018', en: 'CREG Resolution 015 of 2018' },
-      { es: 'Acuerdo C.N.O. 1502 de 2021', en: 'C.N.O. Agreement 1502 of 2021' },
+      { es: 'Acuerdo C.N.O. 1960 de 2025', en: 'C.N.O. Agreement 1960 of 2025' },
       both('RETIE'), both('RETILAP'),
     ],
     keyword: both('CREG'),
@@ -397,7 +415,7 @@ export const services: ServiceLine[] = [
         {
           items: [
             { es: 'Auditoría a NTC-ISO/IEC 27001 con la guía GTC-ISO 19011', en: 'Audit against NTC-ISO/IEC 27001, following GTC-ISO 19011' },
-            { es: 'Auditoría a la guía de ciberseguridad del C.N.O. (Acuerdo 1502 de 2021)', en: 'Audit against the C.N.O. cybersecurity guideline (Agreement 1502 of 2021)' },
+            { es: 'Auditoría a la guía de ciberseguridad del C.N.O. (Acuerdo 1960 de 2025)', en: 'Audit against the C.N.O. cybersecurity guideline (Agreement 1960 of 2025)' },
             { es: 'Auditoría a los criterios CEA-3.0-07 para entidades de certificación digital', en: 'Audit against the CEA-3.0-07 criteria for digital certification entities' },
             { es: 'Auditoría a NTC-ISO 27701 (privacidad), NTC-ISO/IEC 27005 (riesgos) y NTC-ISO/IEC 27002 (controles)', en: 'Audit against NTC-ISO 27701 (privacy), NTC-ISO/IEC 27005 (risk) and NTC-ISO/IEC 27002 (controls)' },
           ],
@@ -502,6 +520,59 @@ export const services: ServiceLine[] = [
       description: {
         es: 'Auditoría, consultoría y formación para laboratorios de ensayo y calibración (ISO/IEC 17025) y organismos de inspección (ISO/IEC 17020).',
         en: 'Auditing, consulting and training for testing and calibration laboratories (ISO/IEC 17025) and inspection bodies (ISO/IEC 17020).',
+      },
+    },
+  },
+  {
+    slug: 'eficiencia-energetica',
+    name: { es: 'Eficiencia energética', en: 'Energy efficiency' },
+    short: { es: 'Eficiencia energética', en: 'Energy efficiency' },
+    lede: {
+      es: 'Implementación y auditoría de sistemas de gestión de la energía según ISO 50001.',
+      en: 'Implementation and auditing of energy management systems under ISO 50001.',
+    },
+    context: {
+      es: 'Nuestros profesionales son expertos en eficiencia energética, en sistemas de gestión de la energía y en el sector eléctrico, cuyas buenas prácticas incorporan a cada servicio. Hemos auditado a 34 empresas bajo ISO 50001 y acompañado la implementación del sistema en cinco empresas de un proyecto de fortalecimiento de la competitividad.',
+      en: 'Our professionals are experts in energy efficiency, energy management systems and the electricity sector, whose good practices they bring to every service. We have audited 34 companies under ISO 50001 and supported the system’s implementation in five companies of a competitiveness project.',
+    },
+    offers: {
+      auditoria: [
+        {
+          items: [
+            { es: 'Auditoría a sistemas de gestión de la energía según ISO 50001', en: 'Energy management system audits under ISO 50001' },
+          ],
+        },
+      ],
+      consultoria: [
+        {
+          items: [
+            { es: 'Diagnóstico de eficiencia energética y definición de la línea base', en: 'Energy efficiency diagnosis and baseline definition' },
+            { es: 'Implementación del sistema de gestión de la energía según ISO 50001', en: 'Energy management system implementation under ISO 50001' },
+            { es: 'Integración del sistema de gestión de la energía con otros sistemas de gestión', en: 'Integration of the energy management system with other management systems' },
+          ],
+        },
+      ],
+      formacion: [
+        {
+          items: [
+            { es: 'Diseño y realización de eventos de sensibilización en eficiencia energética', en: 'Design and delivery of energy efficiency awareness events' },
+          ],
+        },
+      ],
+    },
+    benefits: [
+      { es: 'Uso racional y eficiente de la energía.', en: 'Rational and efficient use of energy.' },
+      { es: 'Cumplimiento de los requisitos de ISO 50001.', en: 'Compliance with ISO 50001 requirements.' },
+      { es: 'Un solo sistema integrado con los demás sistemas de gestión.', en: 'A single system integrated with the other management systems.' },
+    ],
+    frameworks: [both('NTC-ISO 50001')],
+    keyword: both('ISO 50001'),
+    sourcePdf: pdf('eficiencia-energetica.pdf'),
+    seo: {
+      title: { es: 'Eficiencia energética ISO 50001: auditoría y consultoría', en: 'ISO 50001 energy efficiency: auditing and consulting' },
+      description: {
+        es: 'Diagnóstico, implementación y auditoría de sistemas de gestión de la energía ISO 50001, con línea base y eventos de sensibilización en eficiencia energética.',
+        en: 'Diagnosis, implementation and auditing of ISO 50001 energy management systems, with baselines and energy efficiency awareness events.',
       },
     },
   },
