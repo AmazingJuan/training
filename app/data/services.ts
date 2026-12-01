@@ -589,11 +589,3 @@ export const servicePath = (mode: ModeId, line?: string) => (line ? `/servicios/
 /** "1 servicio", "9 servicios" / "1 service", "9 services". */
 export const servicesLabel = (n: number, lang: Lang = 'es') =>
   lang === 'en' ? `${n} ${n === 1 ? 'service' : 'services'}` : `${n} ${n === 1 ? 'servicio' : 'servicios'}`
-
-/** Every offer by its Spanish text, the key under which quote requests store it. */
-const offerIndex = new Map<string, Loc>(
-  services.flatMap((s) => Object.values(s.offers).flatMap((groups) => groups.flatMap((g) => g.items.map((i) => [i.es, i] as const)))),
-)
-
-/** A stored offer (Spanish text) in the visitor's language; unknown texts pass through. */
-export const offerText = (es: string, lang: Lang) => offerIndex.get(es)?.[lang] ?? es

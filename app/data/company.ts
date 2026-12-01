@@ -383,6 +383,3 @@ export const contractorDocuments: CompanyDocument[] = [
 
 /** The personal data policy, linked from the footer and the contact form's consent. */
 export const dataPolicy = `${site}/docs/sgi/manual-proteccion-datos-personales.pdf`
-
-/** Documents are published in Spanish only; English pages say so next to each link. */
-export const documentsLanguage: Loc = { es: '', en: 'In Spanish' }

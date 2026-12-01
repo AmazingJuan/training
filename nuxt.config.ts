@@ -75,7 +75,7 @@ const legacyRedirects = {
   '/wp-content/uploads/2023/12/1.-Brochure-diplomado-GA-2023.pdf': permanent('/docs/formacion/diplomado-gestion-de-activos-sector-electrico-2023.pdf'),
   '/docs/Gestion-activos_Archive.pdf': permanent('/docs/formacion/diplomado-gestion-de-activos-sector-electrico-anterior.pdf'),
   '/docs/Gestion-activos.pdf': permanent('/docs/formacion/diplomado-gestion-de-activos-sector-electrico.pdf'),
-  '/wp-content/uploads/2025/05/Brochure-Diplomado-de-sostenibilidad-2025.pdf': permanent('/docs/formacion/diplomado-sostenibilidad-2025.pdf'),
+  '/wp-content/uploads/2025/05/Brochure-Diplomado-de-sostenibilidad-2025.pdf': permanent('/cursos-y-formaciones/diplomado-sostenibilidad'),
   '/wp-content/uploads/2023/12/Brochure-Eficiencia-energetica-2022-2023.pdf': permanent('/docs/formacion/eficiencia-energetica-2022-2023.pdf'),
   '/wp-content/uploads/2022/11/Brochure-Eficiencia-energetica-2022.pdf': permanent('/docs/formacion/eficiencia-energetica-2022.pdf'),
   '/docs/fundamentos_auditores.pdf': permanent('/docs/formacion/fundamentos-auditores-gestion-de-activos.pdf'),
