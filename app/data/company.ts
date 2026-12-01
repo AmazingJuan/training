@@ -167,9 +167,8 @@ export interface Person {
   role: Loc
   /** Square portrait, face at the same scale and height in every photo. */
   photo: string
-  /** Third-person profile, built from the person's statement on /empresa/equipo/. */
+  /** One paragraph per person, from the company's texts (degrees and certifications included in it). */
   profile: Loc
-  credentials?: Loc[]
 }
 
 /**
@@ -209,15 +208,9 @@ export const team: Person[] = [
     role: { es: 'Asesor experto', en: 'Senior Advisor' },
     photo: '/images/equipo/john-fredy-moreno.jpg',
     profile: {
-      es: 'Asesora a las organizaciones que confían a Training Corporation sus retos de formación, consultoría y evaluación organizacional, incluidos los compromisos de carácter legal ante las entidades gubernamentales de vigilancia y control.',
-      en: 'Advises the organizations that entrust Training Corporation with their training, consulting and organizational assessment challenges, including legal obligations before government oversight and control bodies.',
+      es: 'Asesora a las organizaciones que confían a Training Corporation sus retos de formación, consultoría y evaluación organizacional, incluidos los compromisos de carácter legal ante las entidades gubernamentales de vigilancia y control. Es ingeniero industrial, especialista en alta gerencia, auditor líder en ISO 9001, 14001, 45001 y 55001 y auditor del Consejo Nacional de Operación.',
+      en: 'Advises the organizations that entrust Training Corporation with their training, consulting and organizational assessment challenges, including legal obligations before government oversight and control bodies. He is an industrial engineer, a specialist in senior management, an ISO 9001, 14001, 45001 and 55001 lead auditor and a National Operation Council (C.N.O.) auditor.',
     },
-    credentials: [
-      { es: 'Ingeniero industrial', en: 'Industrial engineer' },
-      { es: 'Especialista en alta gerencia', en: 'Specialist in senior management' },
-      { es: 'Auditor líder ISO 9001, 14001, 45001 y 55001', en: 'ISO 9001, 14001, 45001 and 55001 lead auditor' },
-      { es: 'Auditor del Consejo Nacional de Operación', en: 'National Operation Council (C.N.O.) auditor' },
-    ],
   },
   {
     slug: 'elsy-quintero',
@@ -245,14 +238,9 @@ export const team: Person[] = [
     role: { es: 'Profesional de gestión del conocimiento', en: 'Knowledge Management Professional' },
     photo: '/images/equipo/angela-manrique.jpg',
     profile: {
-      es: 'Ejecuta servicios de auditoría, formación y consultoría para la organización y sus clientes, con una orientación permanente al mejoramiento y a la generación de valor agregado.',
-      en: 'Delivers auditing, training and consulting services for the organization and its clients, with a constant focus on improvement and added value.',
+      es: 'Ejecuta servicios de auditoría, formación y consultoría para la organización y sus clientes, con una orientación permanente al mejoramiento y a la generación de valor agregado. Es administradora de empresas, especialista en gerencia de la salud ocupacional con licencia de SST y auditora líder en NTC-ISO 9001, 14001, 45001 y 55001.',
+      en: 'Delivers auditing, training and consulting services for the organization and its clients, with a constant focus on improvement and added value. She is a business administrator, a specialist in occupational health management with an OHS license and an NTC-ISO 9001, 14001, 45001 and 55001 lead auditor.',
     },
-    credentials: [
-      { es: 'Administradora de empresas', en: 'Business administrator' },
-      { es: 'Especialista en gerencia de la salud ocupacional, con licencia de SST', en: 'Specialist in occupational health management, with an OHS license' },
-      { es: 'Auditora líder NTC-ISO 9001, 14001, 45001 y 55001', en: 'NTC-ISO 9001, 14001, 45001 and 55001 lead auditor' },
-    ],
   },
   {
     slug: 'christian-correa',

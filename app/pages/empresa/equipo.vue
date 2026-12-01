@@ -10,7 +10,6 @@ const copy = {
   },
   company: { es: 'Nosotros', en: 'About us' },
   portrait: { es: 'Retrato de', en: 'Portrait of' },
-  creds: { es: 'Formación y certificaciones de', en: 'Education and certifications of' },
   band: { es: 'Comuníquese directamente con nuestro equipo', en: 'Get in touch with our team directly' },
   staff: { es: 'Equipo de planta', en: 'Staff' },
   network: { es: 'Red de profesionales', en: 'Professional network' },
@@ -50,9 +49,6 @@ usePageSeo({
           <h3 class="person__name">{{ p.name }}</h3>
           <p class="person__role">{{ tr(p.role) }}</p>
           <p class="person__statement">{{ tr(p.profile) }}</p>
-          <ul v-if="p.credentials" class="person__creds dot-list" :aria-label="`${tr(copy.creds)} ${p.name}`">
-            <li v-for="c in p.credentials" :key="c.es">{{ tr(c) }}</li>
-          </ul>
         </div>
       </article>
     </section>
@@ -127,13 +123,6 @@ usePageSeo({
   margin-top: 1.25rem;
   font-size: var(--text-lg);
   line-height: var(--text-lg--line-height);
-}
-
-.person__creds {
-  display: grid;
-  gap: 0.375rem;
-  margin-top: 1.25rem;
-  color: var(--color-pizarra);
 }
 
 /* Every person on the same grid: photo column, then text, always on the same
