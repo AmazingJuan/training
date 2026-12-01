@@ -22,7 +22,7 @@ usePageSeo({
     es: 'El equipo de planta de Training Corporation y su red de más de 70 profesionales en auditoría, consultoría y formación empresarial.',
     en: 'Training Corporation’s staff and its network of more than 70 professionals in auditing, consulting and corporate training.',
   }),
-  image: '/images/equipo/nancy-rodriguez.jpg',
+  image: '/images/equipo/nancy-rodriguez-2026.jpg',
 })
 </script>
 

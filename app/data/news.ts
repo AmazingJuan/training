@@ -4,6 +4,7 @@
  * Spanish text was copy-edited for a formal register on 2026-11-02 (grammar,
  * punctuation, capitalisation) without changing any fact, and translated into
  * English. `legacySlug` is the old root-level URL, redirected with a 301 in nuxt.config.
+ * Newer posts come from texts sent by the company; each notes its source.
  */
 
 import type { Loc } from '../../shared/utils/i18n'
@@ -15,7 +16,8 @@ export interface NewsBlock {
 
 export interface NewsPost {
   slug: string
-  legacySlug: string
+  /** Only for posts imported from WordPress. */
+  legacySlug?: string
   /** ISO date, as published. */
   date: string
   title: Loc
@@ -32,6 +34,60 @@ const p = (es: string, en: string): NewsBlock => ({ type: 'p', text: { es, en } 
 const li = (es: string, en: string): NewsBlock => ({ type: 'li', text: { es, en } })
 
 export const news: NewsPost[] = [
+  // Source: article and photos sent by the lead auditor on 2026-11-20 at the General Manager's request.
+  {
+    slug: 'auditoria-interna-sgi-urra-proyecto-solar-inti-1',
+    date: '2026-12-01',
+    title: { es: 'Auditoría interna al Sistema de Gestión Integrado de URRÁ S.A. E.S.P.', en: 'Internal audit of URRÁ S.A. E.S.P.’s Integrated Management System' },
+    seoTitle: { es: 'Auditoría interna al SGI de URRÁ S.A. E.S.P.', en: 'Internal audit of URRÁ S.A. E.S.P.’s IMS' },
+    description: {
+      es: 'Training Corporation realizó la auditoría interna al SGI de URRÁ S.A. E.S.P. en la Central Hidroeléctrica URRÁ I, la sede Montería y el Proyecto Solar INTI 1.',
+      en: 'Training Corporation conducted the internal audit of URRÁ S.A. E.S.P.’s IMS at the URRÁ I hydroelectric plant, the Montería office and the INTI 1 solar project.',
+    },
+    image: '/images/fotos/urra-inti-1.jpg',
+    imageAlt: { es: 'Equipo de la auditoría en el Proyecto Solar INTI 1 de URRÁ S.A. E.S.P.', en: 'Audit team at URRÁ S.A. E.S.P.’s INTI 1 solar project' },
+    blocks: [
+      p(
+        'Entre el 21 y el 28 de septiembre de 2026, Training Corporation S.A.S. realizó la auditoría interna al Sistema de Gestión Integrado (SGI) de URRÁ S.A. E.S.P., en Montería (Córdoba). El ejercicio verificó la conformidad y el desempeño de la organización frente a las normas NTC ISO 9001:2015, NTC ISO 14001:2015 y NTC ISO 45001:2018, el Decreto 1072 de 2015 (SG-SST) y la Resolución 0312 de 2019.',
+        'Between September 21 and 28, 2026, Training Corporation S.A.S. conducted the internal audit of the Integrated Management System (IMS) of URRÁ S.A. E.S.P. in Montería (Córdoba). The audit verified the organization’s conformity and performance against NTC ISO 9001:2015, NTC ISO 14001:2015 and NTC ISO 45001:2018, Decree 1072 of 2015 (occupational health and safety management system) and Resolution 0312 of 2019.',
+      ),
+      p(
+        'La evaluación abarcó los procesos corporativos, administrativos, misionales y de apoyo en la Central Hidroeléctrica URRÁ I, la sede Montería y el Proyecto Solar INTI 1, con un análisis de la gestión de proyectos y del avance de la compañía en energías renovables.',
+        'The assessment covered corporate, administrative, core and support processes at the URRÁ I hydroelectric plant, the Montería office and the INTI 1 solar project, including a review of project management and of the company’s progress in renewable energy.',
+      ),
+      { type: 'h', text: { es: 'Alcance y enfoque', en: 'Scope and approach' } },
+      p(
+        'La auditoría se desarrolló mediante entrevistas, revisión documental y de registros, análisis de datos, inspección de áreas de trabajo y observación de actividades en campo. Cada frente cerró con retroalimentación y un balance preliminar para los equipos auditados.',
+        'The audit relied on interviews, document and record reviews, data analysis, workplace inspections and field observation. Each site closed with feedback and a preliminary summary for the audited teams.',
+      ),
+      li(
+        'Procesos evaluados: gestión ambiental, seguridad y salud en el trabajo, generación, mantenimiento, operación, direccionamiento estratégico, desarrollo organizacional, control interno y proyectos, entre otros.',
+        'Processes assessed: environmental management, occupational health and safety, generation, maintenance, operations, strategic direction, organizational development, internal control and projects, among others.',
+      ),
+      li(
+        'Equipo auditor: Rubén Edgar Joven Arias (auditor líder), Diana Milena Muriel Morales (auditora interna) y Nancy Liliana Rodríguez Vásquez (enlace del servicio).',
+        'Audit team: Rubén Edgar Joven Arias (lead auditor), Diana Milena Muriel Morales (internal auditor) and Nancy Liliana Rodríguez Vásquez (service liaison).',
+      ),
+      { type: 'h', text: { es: 'Resultados y energía solar', en: 'Results and solar energy' } },
+      p(
+        'La auditoría evidenció un despliegue operativo y documental sólido, con cumplimiento destacado en gestión ambiental, gestión comercial y seguridad y salud en el trabajo, así como el avance de URRÁ en su hoja de ruta de generación sostenible y transición energética.',
+        'The audit found solid operational and documentary deployment, with notable compliance in environmental management, commercial management and occupational health and safety, as well as URRÁ’s progress on its sustainable generation and energy transition roadmap.',
+      ),
+      p(
+        'Se resaltaron los proyectos solares de la compañía: el Parque Solar INTI 1, la continuidad hacia INTI II y La Prosperidad, y la entrada en operación del Parque Solar Urrá (19,9 MW), que amplían su matriz de generación y fortalecen su sostenibilidad.',
+        'The company’s solar projects were highlighted: the INTI 1 solar park, the next phases INTI II and La Prosperidad, and the start of operations of the Urrá solar park (19.9 MW), which broaden its generation mix and strengthen its sustainability.',
+      ),
+      p(
+        'El ejercicio también identificó oportunidades de mejora, observaciones y no conformidades para fortalecer la trazabilidad documental, el seguimiento de indicadores, el control operacional de contratistas y la actualización de las matrices de riesgos y controles en campo.',
+        'The audit also identified improvement opportunities, observations and nonconformities aimed at strengthening document traceability, indicator follow-up, operational control of contractors and the updating of field risk and control matrices.',
+      ),
+      { type: 'h', text: { es: 'Impacto y próximos pasos', en: 'Impact and next steps' } },
+      p(
+        'Más allá de la verificación normativa, la auditoría interna cumple un papel preventivo y de preparación para las auditorías externas, y articula a directivos, responsables de proceso, personal operativo y contratistas en torno a la mejora continua. Los hallazgos y recomendaciones servirán para priorizar planes de acción, optimizar los controles operacionales e integrar los proyectos energéticos en la madurez del SGI de URRÁ S.A. E.S.P.',
+        'Beyond regulatory verification, the internal audit plays a preventive role and prepares the organization for external audits, bringing together executives, process owners, operational staff and contractors around continual improvement. The findings and recommendations will help prioritize action plans, optimize operational controls and integrate the energy projects into the maturity of URRÁ S.A. E.S.P.’s IMS.',
+      ),
+    ],
+  },
   {
     slug: 'participacion-en-el-programa-progresa-cornare',
     legacySlug: 'participacion-en-el-programa-progresa-cornare',
@@ -367,6 +423,7 @@ export const findPost = (slug: string) => news.find((n) => n.slug === slug)
 
 /** Pixel size of each news photo, so the page reserves its space before it loads. */
 export const newsImageSizes: Record<string, [number, number]> = {
+  '/images/fotos/urra-inti-1.jpg': [1280, 800],
   '/images/fotos/cornare-progresa.png': [1107, 690],
   '/images/fotos/edificio-colmena.jpg': [621, 828],
   '/images/fotos/ebsa.jpg': [1152, 768],

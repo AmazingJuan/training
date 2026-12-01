@@ -118,11 +118,11 @@ export const presence = {
   ] satisfies Country[],
 } as const
 
-/** Source: /empresa/ "Propósito empresarial". */
+/** Source: "Propósito empresarial 2026" sent by the SGI on 2026-11-19. */
 export const purpose = {
   text: {
-    es: 'Como empresa que fortalece el crecimiento de las organizaciones mediante la transferencia de conocimiento en servicios de evaluación, formación, consultoría y asesoría, nos proponemos alcanzar en 2030 nuestra meta de ventas y consolidar nuestra presencia nacional e internacional, a partir de la mejora de la calidad de vida de nuestros grupos de interés.',
-    en: 'As a company that strengthens the growth of organizations through knowledge transfer in assessment, training, consulting and advisory services, we aim to reach our sales goal by 2030 and to consolidate our national and international presence by improving the quality of life of our stakeholders.',
+    es: 'Como empresa que fortalece el crecimiento de las organizaciones mediante la transferencia de conocimiento en servicios de evaluación, formación, consultoría y asesoría, nos proponemos alcanzar en 2030 nuestra meta de ventas y consolidar nuestra presencia nacional e internacional, a partir del relacionamiento con nuestros grupos de interés, basado en la inclusividad, la relevancia, la oportunidad y la sostenibilidad.',
+    en: 'As a company that strengthens the growth of organizations through knowledge transfer in assessment, training, consulting and advisory services, we aim to reach our sales goal by 2030 and to consolidate our national and international presence through our relationships with our stakeholders, grounded in inclusiveness, relevance, timeliness and sustainability.',
   },
   guidelines: [
     { es: 'Generar confianza y fortalecer las relaciones en el tiempo.', en: 'Build trust and strengthen relationships over time.' },
@@ -131,6 +131,7 @@ export const purpose = {
     { es: 'Gestionar los riesgos para establecer controles que aseguren el mejoramiento continuo.', en: 'Manage risks to establish controls that ensure continual improvement.' },
     { es: 'Promover los mecanismos de participación y consulta.', en: 'Promote participation and consultation mechanisms.' },
     { es: 'Promover la seguridad y la salud mediante la identificación y eliminación de peligros.', en: 'Promote health and safety by identifying and eliminating hazards.' },
+    { es: 'Promover estrategias para prevenir, detectar, atender y hacer seguimiento al acoso laboral, las conductas discriminatorias y el acoso sexual, y un ambiente de trabajo respetuoso, seguro y basado en la sana convivencia.', en: 'Promote strategies to prevent, detect, address and follow up on workplace harassment, discriminatory conduct and sexual harassment, and a respectful, safe work environment based on healthy coexistence.' },
     { es: 'Respetar los derechos de los titulares de los datos personales.', en: 'Respect the rights of personal data subjects.' },
     { es: 'Respetar el derecho a la desconexión laboral.', en: 'Respect the right to disconnect from work.' },
   ],
@@ -196,10 +197,10 @@ export const team: Person[] = [
     slug: 'nancy-rodriguez',
     name: 'Nancy Liliana Rodríguez Vásquez',
     role: { es: 'Gerente', en: 'General Manager' },
-    photo: '/images/equipo/nancy-rodriguez.jpg',
+    photo: '/images/equipo/nancy-rodriguez-2026.jpg',
     profile: {
-      es: 'Dirige la compañía. Bajo su gerencia, los métodos de auditoría de Training Corporation han obtenido reconocimiento nacional por incorporar buenas prácticas derivadas de la calificación internacional de sus auditores líderes, de su experiencia en centenares de auditorías y de su conocimiento de diversos sectores económicos.',
-      en: 'Leads the company. Under this leadership, Training Corporation’s audit methods have earned national recognition for incorporating good practices drawn from its lead auditors’ international qualifications, their experience in hundreds of audits and their knowledge of a wide range of economic sectors.',
+      es: 'Desde la Gerencia de Training Corporation S.A.S. lideramos con integridad, excelencia y visión estratégica la prestación de servicios de auditoría, consultoría y formación, y contribuimos al fortalecimiento de los sistemas de gestión y al crecimiento sostenible de nuestros clientes. Contamos con un equipo de profesionales altamente calificados, metodologías alineadas con estándares nacionales e internacionales y un enfoque orientado a la generación de valor. Asimismo, promovemos acercamientos estratégicos y alianzas de cooperación con organizaciones y expertos a nivel internacional, que fortalecen nuestra capacidad para ofrecer soluciones innovadoras, transferir conocimiento y responder a los desafíos de un entorno empresarial cada vez más globalizado.',
+      en: 'From the General Management of Training Corporation S.A.S., we lead the delivery of auditing, consulting and training services with integrity, excellence and strategic vision, contributing to the strengthening of our clients’ management systems and to their sustainable growth. We have a team of highly qualified professionals, methodologies aligned with national and international standards and a value-driven approach. We also promote strategic partnerships and cooperation with organizations and experts abroad, strengthening our ability to offer innovative solutions, transfer knowledge and respond to the challenges of an increasingly globalized business environment.',
     },
   },
   {
@@ -257,10 +258,10 @@ export const team: Person[] = [
     slug: 'christian-correa',
     name: 'Christian Felipe Correa Arroyave',
     role: { es: 'Profesional de innovación', en: 'Innovation Professional' },
-    photo: '/images/equipo/christian-correa.jpg',
+    photo: '/images/equipo/christian-correa-2026.jpg',
     profile: {
-      es: 'Identifica, desde la innovación, nuevas oportunidades de negocio y tecnologías que contribuyan al cumplimiento de los objetivos estratégicos, con la aplicación de las normas NTC 5800 y NTC 5801, la guía PMBOK y la metodología Design Thinking.',
-      en: 'Identifies, through innovation, new business opportunities and technologies that contribute to the strategic objectives, applying the NTC 5800 and NTC 5801 standards, the PMBOK guide and the Design Thinking methodology.',
+      es: 'Como profesional de innovación, contribuyo al fortalecimiento de las relaciones con los grupos de interés y al cumplimiento de los objetivos estratégicos de la organización. Mi labor se enfoca en identificar oportunidades de negocio, promover la innovación en los servicios y desarrollar iniciativas que transformen necesidades en soluciones. Asimismo, fomento la investigación, el desarrollo de nuevas ideas y la implementación de buenas prácticas que fortalezcan la capacidad de innovación del equipo y contribuyan a la mejora continua de los procesos empresariales.',
+      en: 'As innovation professional, I help strengthen relationships with stakeholders and achieve the organization’s strategic objectives. My work focuses on identifying business opportunities, promoting innovation in our services and developing initiatives that turn needs into solutions. I also encourage research, the development of new ideas and the adoption of good practices that strengthen the team’s capacity for innovation and contribute to the continual improvement of business processes.',
     },
   },
   {
@@ -362,15 +363,19 @@ export const sgiDocuments: CompanyDocument[] = [
 
 const bulletin = (file: string) => `${site}/docs/boletines/${file}`
 
-/** Source: /empresa/sistema-de-gestion-integrado/ "Boletín informativo". */
+/**
+ * Source: "Boletines informativos" sent by the company on 2026-11-19 (2026 series, BI 01 to BI 08).
+ * The 2020-2024 bulletins stay in public/docs/boletines for their old links.
+ */
 export const bulletins: CompanyDocument[] = [
-  { title: { es: 'Propósito empresarial y objetivos del SGI', en: 'Corporate purpose and IMS objectives' }, href: bulletin('2024-01-proposito-empresarial-y-objetivos-sgi.pdf'), kind: 'pdf' },
-  { title: { es: 'Importancia del orden y el aseo', en: 'The importance of order and cleanliness' }, href: bulletin('2024-02-orden-y-aseo.pdf'), kind: 'pdf' },
-  { title: { es: 'Protocolo de emergencias', en: 'Emergency protocol' }, href: bulletin('2024-03-protocolo-de-emergencias.pdf'), kind: 'pdf' },
-  { title: { es: 'Manejo de sustancias químicas', en: 'Handling chemical substances' }, href: bulletin('2024-04-manejo-de-sustancias-quimicas.pdf'), kind: 'pdf' },
-  { title: { es: 'Pausas activas', en: 'Active breaks' }, href: bulletin('2024-05-pausas-activas.pdf'), kind: 'pdf' },
-  { title: { es: '¿Cómo gestionar el estrés?', en: 'How to manage stress' }, href: bulletin('2024-06-gestion-del-estres.pdf'), kind: 'pdf' },
-  { title: { es: 'Riesgos asociados al ruido y la iluminación', en: 'Risks associated with noise and lighting' }, href: bulletin('2024-07-ruido-e-iluminacion.pdf'), kind: 'pdf' },
+  { title: { es: 'Propósito empresarial', en: 'Corporate purpose' }, href: bulletin('2026-01-proposito-empresarial.pdf'), kind: 'pdf' },
+  { title: { es: 'Pausas activas y estilo de vida saludable', en: 'Active breaks and a healthy lifestyle' }, href: bulletin('2026-02-pausas-activas-y-estilo-de-vida.pdf'), kind: 'pdf' },
+  { title: { es: 'Protocolo de emergencias', en: 'Emergency protocol' }, href: bulletin('2026-03-protocolo-de-emergencias.pdf'), kind: 'pdf' },
+  { title: { es: 'Prevención de enfermedades del aparato digestivo', en: 'Preventing digestive diseases' }, href: bulletin('2026-04-enfermedades-del-aparato-digestivo.pdf'), kind: 'pdf' },
+  { title: { es: '¿Cómo protegernos de las enfermedades respiratorias?', en: 'How to protect ourselves from respiratory diseases' }, href: bulletin('2026-05-enfermedades-respiratorias.pdf'), kind: 'pdf' },
+  { title: { es: 'Orden y aseo', en: 'Order and cleanliness' }, href: bulletin('2026-06-orden-y-aseo.pdf'), kind: 'pdf' },
+  { title: { es: '¿Qué hacer en caso de un evento natural?', en: 'What to do in a natural event' }, href: bulletin('2026-07-eventos-naturales.pdf'), kind: 'pdf' },
+  { title: { es: 'Seguridad en la oficina', en: 'Safety in the office' }, href: bulletin('2026-08-seguridad-en-la-oficina.pdf'), kind: 'pdf' },
 ]
 
 /**

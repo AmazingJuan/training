@@ -112,7 +112,7 @@ const legacyRedirects = {
   // WordPress category archives.
   '/category/actualidad': permanent('/actualidad'),
   '/category/sin-categoria': permanent('/actualidad'),
-  ...Object.fromEntries(news.map((n) => [`/${n.legacySlug}`, permanent(`/actualidad/${n.slug}`)])),
+  ...Object.fromEntries(news.filter((n) => n.legacySlug).map((n) => [`/${n.legacySlug}`, permanent(`/actualidad/${n.slug}`)])),
 }
 
 /**
