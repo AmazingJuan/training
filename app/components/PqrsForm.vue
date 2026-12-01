@@ -893,7 +893,7 @@ async function submit() {
     font-family: var(--font-display);
     font-size: var(--text-sm);
     font-weight: 600;
-    text-align: left;
+    text-align: justify;
     color: var(--color-tinta);
     cursor: pointer;
     transition: border-color var(--duration-fast) var(--ease-out);

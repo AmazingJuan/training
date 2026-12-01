@@ -286,7 +286,7 @@ watch(() => route.fullPath, () => close(false))
   min-height: 3rem;
   padding-block: 0.375rem;
   border-bottom: 1px solid var(--color-linea);
-  text-align: left;
+  text-align: justify;
   font-size: 0.9375rem;
   color: var(--color-tinta);
   cursor: pointer;

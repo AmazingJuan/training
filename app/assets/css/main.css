@@ -133,11 +133,16 @@
     text-wrap: pretty;
   }
 
-  /* Body text justified (Acta MC7, 19 Nov 2026). Hyphenation, from the page
-     language, keeps the word spacing even on narrow screens. Components that
-     centre or align their text set it in their own (more specific) styles. */
-  main p, main li {
+  /* All text justified (Acta MC7, 19 Nov 2026), header and footer included.
+     Hyphenation, from the page language, keeps the word spacing even on narrow
+     screens; headings keep whole words. Only one-line labels set their own
+     alignment (centred under a logo or a chip), where justifying would just
+     push them to the left. */
+  body {
     text-align: justify;
+  }
+
+  p, li, dd, dt, td, th, blockquote, figcaption, label, legend {
     hyphens: auto;
   }
 
