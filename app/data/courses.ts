@@ -29,8 +29,6 @@ export interface Course {
   seo: { title: Loc, description: Loc }
 }
 
-const brochures = '/docs/formacion'
-
 const live = { es: 'Virtual, en directo (en español)', en: 'Online, live (taught in Spanish)' }
 
 export const courses: Course[] = [
@@ -74,7 +72,6 @@ export const courses: Course[] = [
       { title: { es: 'Auditoría a sistemas de gestión de activos', en: 'Auditing asset management systems' }, goal: { es: 'Auditar según ISO 19011 e ISO/IEC 17021 y comprender la certificación de tercera parte.', en: 'Audit in accordance with ISO 19011 and ISO/IEC 17021, and understand third-party certification.' }, hours: 30 },
     ],
     material: { es: 'Norma ISO 55001:2024 original', en: 'Original copy of ISO 55001:2024' },
-    brochure: `${brochures}/diplomado-gestion-de-activos-2025.pdf`,
     line: 'gestion-de-activos',
   },
   {

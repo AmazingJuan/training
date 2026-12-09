@@ -64,10 +64,6 @@ export const news: NewsPost[] = [
         'Procesos evaluados: gestión ambiental, seguridad y salud en el trabajo, generación, mantenimiento, operación, direccionamiento estratégico, desarrollo organizacional, control interno y proyectos, entre otros.',
         'Processes assessed: environmental management, occupational health and safety, generation, maintenance, operations, strategic direction, organizational development, internal control and projects, among others.',
       ),
-      li(
-        'Equipo auditor: Rubén Edgar Joven Arias (auditor líder), Diana Milena Muriel Morales (auditora interna) y Nancy Liliana Rodríguez Vásquez (enlace del servicio).',
-        'Audit team: Rubén Edgar Joven Arias (lead auditor), Diana Milena Muriel Morales (internal auditor) and Nancy Liliana Rodríguez Vásquez (service liaison).',
-      ),
       { type: 'h', text: { es: 'Resultados y energía solar', en: 'Results and solar energy' } },
       p(
         'La auditoría evidenció un despliegue operativo y documental sólido, con cumplimiento destacado en gestión ambiental, gestión comercial y seguridad y salud en el trabajo, así como el avance de URRÁ en su hoja de ruta de generación sostenible y transición energética.',
@@ -80,11 +76,6 @@ export const news: NewsPost[] = [
       p(
         'El ejercicio también identificó oportunidades de mejora, observaciones y no conformidades para fortalecer la trazabilidad documental, el seguimiento de indicadores, el control operacional de contratistas y la actualización de las matrices de riesgos y controles en campo.',
         'The audit also identified improvement opportunities, observations and nonconformities aimed at strengthening document traceability, indicator follow-up, operational control of contractors and the updating of field risk and control matrices.',
-      ),
-      { type: 'h', text: { es: 'Impacto y próximos pasos', en: 'Impact and next steps' } },
-      p(
-        'Más allá de la verificación normativa, la auditoría interna cumple un papel preventivo y de preparación para las auditorías externas, y articula a directivos, responsables de proceso, personal operativo y contratistas en torno a la mejora continua. Los hallazgos y recomendaciones servirán para priorizar planes de acción, optimizar los controles operacionales e integrar los proyectos energéticos en la madurez del SGI de URRÁ S.A. E.S.P.',
-        'Beyond regulatory verification, the internal audit plays a preventive role and prepares the organization for external audits, bringing together executives, process owners, operational staff and contractors around continual improvement. The findings and recommendations will help prioritize action plans, optimize operational controls and integrate the energy projects into the maturity of URRÁ S.A. E.S.P.’s IMS.',
       ),
     ],
   },
