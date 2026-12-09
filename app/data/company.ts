@@ -357,7 +357,8 @@ export const sgiDocuments: CompanyDocument[] = [
 const bulletin = (file: string) => `${site}/docs/boletines/${file}`
 
 /**
- * Source: "Boletines informativos" sent by the company on 2026-11-19 (2026 series, BI 01 to BI 08).
+ * Source: "Boletines informativos" sent by the company (2026 series, BI 01 to BI 08
+ * on 2026-11-19; BI 09 on 2026-12-09).
  * The 2020-2024 bulletins stay in public/docs/boletines for their old links.
  */
 export const bulletins: CompanyDocument[] = [
@@ -369,6 +370,7 @@ export const bulletins: CompanyDocument[] = [
   { title: { es: 'Orden y aseo', en: 'Order and cleanliness' }, href: bulletin('2026-06-orden-y-aseo.pdf'), kind: 'pdf' },
   { title: { es: '¿Qué hacer en caso de un evento natural?', en: 'What to do in a natural event' }, href: bulletin('2026-07-eventos-naturales.pdf'), kind: 'pdf' },
   { title: { es: 'Seguridad en la oficina', en: 'Safety in the office' }, href: bulletin('2026-08-seguridad-en-la-oficina.pdf'), kind: 'pdf' },
+  { title: { es: 'Riesgo ergonómico', en: 'Ergonomic risk' }, href: bulletin('2026-09-riesgo-ergonomico.pdf'), kind: 'pdf' },
 ]
 
 /**
