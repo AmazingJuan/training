@@ -84,6 +84,17 @@ useHead({
         </template>
       </div>
 
+      <aside v-if="post.relatedService" class="post__cta" aria-labelledby="post-cta-title">
+        <h2 id="post-cta-title" class="post__cta-title">{{ tr(post.relatedService.title) }}</h2>
+        <p class="post__cta-text">{{ tr(post.relatedService.text) }}</p>
+        <div class="post__cta-actions">
+          <UiButton :to="post.relatedService.primary.to">{{ tr(post.relatedService.primary.label) }}</UiButton>
+          <UiButton v-if="post.relatedService.secondary" :to="post.relatedService.secondary.to" variant="outline">
+            {{ tr(post.relatedService.secondary.label) }}
+          </UiButton>
+        </div>
+      </aside>
+
       <nav class="post__nav" :aria-label="tr(copy.others)">
         <NuxtLinkLocale v-if="older" :to="`/actualidad/${older.slug}`" class="post__navlink">
           <span class="post__navlabel">{{ tr(copy.previous) }}</span>{{ tr(older.title) }}
@@ -109,8 +120,38 @@ useHead({
 
 .post__figure,
 .post__body,
+.post__cta,
 .post__nav {
   grid-column: 1 / -1;
+}
+
+.post__cta {
+  display: grid;
+  gap: 0.75rem;
+  max-width: var(--container-measure);
+  padding: 1.75rem 2rem;
+  background: var(--color-nube);
+  border: 1px solid color-mix(in srgb, var(--color-azul) 30%, var(--color-linea));
+  border-left: 4px solid var(--color-azul);
+  border-radius: var(--radius-control);
+}
+
+.post__cta-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  color: var(--color-tinta);
+}
+
+.post__cta-text {
+  color: var(--color-pizarra);
+}
+
+.post__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 .post__figure {
@@ -163,6 +204,7 @@ useHead({
   /* One left edge for title, photo, text and navigation. */
   .post__figure { grid-column: 1 / span 9; }
   .post__body { grid-column: 1 / span 8; }
+  .post__cta { grid-column: 1 / span 8; }
   .post__nav { grid-column: 1 / span 9; grid-template-columns: 1fr 1fr; }
   .post__navlink--next { text-align: right; grid-column: 2; }
 }

@@ -14,6 +14,13 @@ export interface NewsBlock {
   text: Loc
 }
 
+export interface NewsRelatedService {
+  title: Loc
+  text: Loc
+  primary: { label: Loc, to: string }
+  secondary?: { label: Loc, to: string }
+}
+
 export interface NewsPost {
   slug: string
   /** Only for posts imported from WordPress. */
@@ -27,6 +34,8 @@ export interface NewsPost {
   description?: Loc
   image?: string
   imageAlt?: Loc
+  /** Contextual service or diploma CTA shown at the end of the article. */
+  relatedService?: NewsRelatedService
   blocks: NewsBlock[]
 }
 
@@ -46,6 +55,15 @@ export const news: NewsPost[] = [
     },
     image: '/images/fotos/urra-inti-1.jpg',
     imageAlt: { es: 'Equipo de la auditoría en el Proyecto Solar INTI 1 de URRÁ S.A. E.S.P.', en: 'Audit team at URRÁ S.A. E.S.P.’s INTI 1 solar project' },
+    relatedService: {
+      title: { es: '¿Necesita una auditoría interna a su Sistema de Gestión Integrado?', en: 'Need an internal audit of your Integrated Management System?' },
+      text: {
+        es: 'Realizamos auditorías internas integradas bajo ISO 9001, ISO 14001, ISO 45001, Decreto 1072 y Resolución 0312 para empresas de toda Colombia.',
+        en: 'We conduct integrated internal audits under ISO 9001, ISO 14001, ISO 45001, Decree 1072 and Resolution 0312 for organizations across Colombia.',
+      },
+      primary: { label: { es: 'Ver auditorías HSEQ', en: 'View HSEQ audits' }, to: '/servicios/auditoria/hseq' },
+      secondary: { label: { es: 'Solicitar cotización', en: 'Request a quotation' }, to: '/contacto?asunto=cotizacion&linea=hseq' },
+    },
     blocks: [
       p(
         'Entre el 21 y el 28 de septiembre de 2026, Training Corporation S.A.S. realizó la auditoría interna al Sistema de Gestión Integrado (SGI) de URRÁ S.A. E.S.P., en Montería (Córdoba). El ejercicio verificó la conformidad y el desempeño de la organización frente a las normas NTC ISO 9001:2015, NTC ISO 14001:2015 y NTC ISO 45001:2018, el Decreto 1072 de 2015 (SG-SST) y la Resolución 0312 de 2019.',
@@ -224,6 +242,15 @@ export const news: NewsPost[] = [
     seoTitle: { es: 'Primera auditoría interna ISO 55001 de EBSA (Boyacá)', en: 'First ISO 55001 internal audit for EBSA (Boyacá)' },
     image: '/images/fotos/ebsa.jpg',
     imageAlt: { es: 'Sede de la Empresa de Energía de Boyacá EBSA', en: 'Headquarters of Empresa de Energía de Boyacá (EBSA)' },
+    relatedService: {
+      title: { es: 'Auditoría y formación en gestión de activos ISO 55001:2024', en: 'ISO 55001:2024 asset management auditing and training' },
+      text: {
+        es: 'Acompañamos a operadores de red y organizaciones intensivas en activos en la implementación, auditoría interna y formación de auditores líderes ISO 55001.',
+        en: 'We support network operators and asset-intensive organizations in ISO 55001 implementation, internal auditing and lead auditor training.',
+      },
+      primary: { label: { es: 'Ver Diplomado ISO 55001', en: 'View ISO 55001 diploma' }, to: '/cursos-y-formaciones/diplomado-gestion-de-activos' },
+      secondary: { label: { es: 'Auditoría ISO 55001', en: 'ISO 55001 auditing' }, to: '/servicios/auditoria/gestion-de-activos' },
+    },
     blocks: [
       p(
         'Los sistemas de gestión de activos son un requisito regulatorio para las empresas operadoras de energía en Colombia. Esto ha exigido que, como prestadores de servicios de auditoría, dispongamos en Training Corporation de toda la capacidad humana y técnica para ofrecer a nuestros clientes un servicio de calidad. Así, acompañamos a la Empresa de Energía de Boyacá, EBSA S.A. E.S.P., en su primera auditoría interna al sistema de gestión de activos según la norma ISO 55001:2015. El ejercicio se desarrolló durante dos semanas continuas, con la participación de cuatro profesionales, en modalidad híbrida (virtual y presencial).',
@@ -250,6 +277,15 @@ export const news: NewsPost[] = [
     seoTitle: { es: 'Nuevo modelo de programación de auditorías para ISA', en: 'New audit scheduling model for ISA' },
     image: '/images/fotos/isa-torre-transmision.jpg',
     imageAlt: { es: 'Torre de transmisión eléctrica', en: 'Electricity transmission tower' },
+    relatedService: {
+      title: { es: 'Programas de auditoría interna integrada para su organización', en: 'Integrated internal audit programs for your organization' },
+      text: {
+        es: 'Diseñamos y ejecutamos ciclos de auditoría en ISO 9001, 14001, 45001, 55001 y 27001 adaptados a la operación de cada empresa.',
+        en: 'We design and execute audit cycles across ISO 9001, 14001, 45001, 55001 and 27001 tailored to each organization’s operations.',
+      },
+      primary: { label: { es: 'Ver auditorías ISO 55001', en: 'View ISO 55001 audits' }, to: '/servicios/auditoria/gestion-de-activos' },
+      secondary: { label: { es: 'Solicitar cotización', en: 'Request a quotation' }, to: '/contacto?asunto=cotizacion&linea=gestion-de-activos' },
+    },
     blocks: [
       p(
         'Las dinámicas empresariales de nuestros clientes, que cambian y avanzan con rapidez, nos exigen ser propositivos y generar mayor valor en las auditorías internas integrales. Por ello, hemos estudiado e incorporado nuevos criterios para el diseño de programas y planes de auditoría que favorecen la eficiencia en el uso de los recursos. Junto con los nuevos modelos de programación y planificación, hemos diseñado metodologías que propician resultados de mayor valor y relevancia para el cliente.',
@@ -291,7 +327,20 @@ export const news: NewsPost[] = [
     legacySlug: 'certificado-de-nuestro-sistema-de-gestion-seguridad-y-salud-en-el-trabajo',
     date: '2022-06-18',
     title: { es: 'Certificación de nuestro sistema de gestión de seguridad y salud en el trabajo', en: 'Certification of our occupational health and safety management system' },
-    seoTitle: { es: 'Certificación de nuestro sistema de gestión de SST', en: 'Certification of our OHS management system' },
+    seoTitle: { es: 'Certificación ISO 45001 y auditoría SG-SST en Colombia', en: 'ISO 45001 certification and OHS auditing in Colombia' },
+    description: {
+      es: 'Conozca nuestra certificación NTC-ISO 45001:2018 por Bureau Veritas y nuestros servicios de consultoría y auditoría SG-SST (Decreto 1072 y Resolución 0312).',
+      en: 'Learn about our NTC-ISO 45001:2018 certification by Bureau Veritas and our OHS consulting and auditing services in Colombia (Decree 1072 and Resolution 0312).',
+    },
+    relatedService: {
+      title: { es: '¿Busca implementar o auditar su SG-SST o ISO 45001 en Colombia?', en: 'Looking to implement or audit your OHS / ISO 45001 system in Colombia?' },
+      text: {
+        es: 'Acompañamos a empresas y entidades públicas en la implementación, preparación para certificación NTC-ISO 45001:2018 y auditoría interna al SG-SST (Decreto 1072 de 2015 y Resolución 0312 de 2019).',
+        en: 'We support companies and public entities with NTC-ISO 45001:2018 implementation, certification readiness and internal OHS audits (Decree 1072 of 2015 and Resolution 0312 of 2019).',
+      },
+      primary: { label: { es: 'Auditoría e implementación HSEQ / SST', en: 'HSEQ / OHS auditing & consulting' }, to: '/portafolio-de-servicios/hseq' },
+      secondary: { label: { es: 'Solicitar cotización', en: 'Request a quotation' }, to: '/contacto?asunto=cotizacion&linea=hseq' },
+    },
     blocks: [
       p(
         'Training Corporation S.A.S. se complace en compartir la certificación de su sistema de gestión de seguridad y salud en el trabajo, otorgada por Bureau Veritas conforme a la norma NTC-ISO 45001:2018. Este logro forma parte de nuestro compromiso con la mejora de la calidad de vida de nuestros grupos de interés.',
@@ -367,6 +416,15 @@ export const news: NewsPost[] = [
     imageAlt: {
       es: 'Participantes del curso de fundamentos y calificación de auditores en ISO 55001, Medellín, 2020',
       en: 'Participants in the ISO 55001 foundations and auditor qualification course, Medellín, 2020',
+    },
+    relatedService: {
+      title: { es: 'Fórmese en nuestro Diplomado en gestión de activos ISO 55001:2024', en: 'Join our ISO 55001:2024 asset management diploma program' },
+      text: {
+        es: '120 horas virtuales en directo con la norma ISO 55001:2024 original incluida y opción de doble titulación como Auditor líder ISO 55001:2024.',
+        en: '120 live online hours including an original copy of ISO 55001:2024 and optional dual certification as an ISO 55001:2024 lead auditor.',
+      },
+      primary: { label: { es: 'Ver programa del diplomado', en: 'View diploma program' }, to: '/cursos-y-formaciones/diplomado-gestion-de-activos' },
+      secondary: { label: { es: 'Cursos de gestión de activos', en: 'Asset management courses' }, to: '/servicios/formacion/gestion-de-activos' },
     },
     blocks: [
       p(

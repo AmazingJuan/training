@@ -18,6 +18,7 @@ const copy = {
   title: { es: 'Clientes que han confiado en nuestro trabajo', en: 'Clients who have trusted our work' },
   sectors: { es: 'Sectores', en: 'Sectors' },
   formerly: { es: 'antes', en: 'formerly' },
+  caseLink: { es: 'Ver experiencia', en: 'View story' },
 } satisfies Record<string, Loc>
 const lede = computed(() => (lang.value === 'en'
   ? `${total} organizations in ${groups.length} sectors. Most of our experience is in the Colombian electricity sector.`
@@ -47,9 +48,16 @@ const alt = (c: { name: string, fullName?: string, formerly?: string }) =>
       <section v-for="g in groups" :id="g.id" :key="g.id" class="sector" :class="{ 'sector--lead': g.id === 'energia' }" :aria-labelledby="`${g.id}-t`">
         <h2 :id="`${g.id}-t`" class="sector__title">{{ tr(g.name) }}</h2>
         <ul class="logos">
-          <li v-for="c in g.clients" :key="c.name" class="logo">
-            <NuxtImg v-if="c.logo" format="webp" :src="c.logo" :alt="alt(c)" sizes="160px" loading="lazy" class="logo__img" />
-            <span v-else class="logo__name"><strong>{{ c.name }}</strong><span v-if="c.fullName">{{ c.fullName }}</span></span>
+          <li v-for="c in g.clients" :key="c.name" class="logo" :class="{ 'logo--linked': c.newsSlug }">
+            <NuxtLinkLocale v-if="c.newsSlug" :to="`/actualidad/${c.newsSlug}`" class="logo__link" :aria-label="`${alt(c)} — ${tr(copy.caseLink)}`">
+              <NuxtImg v-if="c.logo" format="webp" :src="c.logo" :alt="alt(c)" sizes="160px" loading="lazy" class="logo__img" />
+              <span v-else class="logo__name"><strong>{{ c.name }}</strong><span v-if="c.fullName">{{ c.fullName }}</span></span>
+              <span class="logo__badge" aria-hidden="true">{{ tr(copy.caseLink) }}</span>
+            </NuxtLinkLocale>
+            <template v-else>
+              <NuxtImg v-if="c.logo" format="webp" :src="c.logo" :alt="alt(c)" sizes="160px" loading="lazy" class="logo__img" />
+              <span v-else class="logo__name"><strong>{{ c.name }}</strong><span v-if="c.fullName">{{ c.fullName }}</span></span>
+            </template>
           </li>
         </ul>
       </section>
@@ -155,6 +163,53 @@ const alt = (c: { name: string, fullName?: string, formerly?: string }) =>
   background: var(--color-blanco);
   border: 1px solid var(--color-linea);
   border-radius: var(--radius-control);
+}
+
+.logo--linked {
+  padding: 0;
+  border-color: color-mix(in srgb, var(--color-azul) 35%, var(--color-linea));
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.logo--linked:hover {
+  border-color: var(--color-azul);
+  box-shadow: 0 6px 16px -10px rgb(0 90 140 / 0.35);
+}
+
+.logo__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem 0.75rem 1.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo--linked .logo__img {
+  inset: 0.625rem 0.75rem 1.5rem;
+  width: calc(100% - 1.5rem);
+  height: calc(100% - 2.125rem);
+}
+
+.logo__badge {
+  position: absolute;
+  bottom: 0.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.0625rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-nube);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-azul-hondo);
+  white-space: nowrap;
+}
+
+.logo--linked:hover .logo__badge {
+  background: var(--color-azul);
+  color: var(--color-blanco);
 }
 
 .logo__name {

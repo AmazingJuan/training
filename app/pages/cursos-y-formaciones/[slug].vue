@@ -28,6 +28,7 @@ const copy = {
   audience: { es: 'Dirigido a', en: 'Intended for' },
   noPrior: { es: 'No se requieren conocimientos previos en el tema.', en: 'No prior knowledge of the subject is required.' },
   content: { es: 'Contenido', en: 'Content' },
+  faq: { es: 'Preguntas frecuentes', en: 'Frequently asked questions' },
   band: { es: '¿Le interesa este diplomado?', en: 'Interested in this program?' },
   bandText: { es: 'Escríbanos o llámenos y le enviaremos las fechas de la próxima cohorte y las condiciones de inscripción.', en: 'Write or call us and we will send you the next cohort dates and enrolment terms.' },
 } satisfies Record<string, Loc>
@@ -37,6 +38,16 @@ const modulesOf = (name: string) => (lang.value === 'en' ? `Modules of the ${nam
 
 usePageSeo({ title: tr(course.seo.title), description: tr(course.seo.description) })
 useCoursesJsonLd([course])
+if (course.faqs.length) {
+  useJsonLd('faq', {
+    '@type': 'FAQPage',
+    mainEntity: course.faqs.map((f) => ({
+      '@type': 'Question',
+      name: tr(f.q),
+      acceptedAnswer: { '@type': 'Answer', text: tr(f.a) },
+    })),
+  })
+}
 </script>
 
 <template>
@@ -87,6 +98,18 @@ useCoursesJsonLd([course])
           </ol>
         </section>
 
+      </div>
+    </section>
+
+    <section v-if="course.faqs.length" class="faq section field-nube" aria-labelledby="course-faq-title">
+      <div class="frame grid-page faq__grid">
+        <h2 id="course-faq-title" class="heading faq__title">{{ tr(copy.faq) }}</h2>
+        <div class="faq__list">
+          <details v-for="f in course.faqs" :key="f.q.es" class="faq__item">
+            <summary class="faq__q">{{ tr(f.q) }}</summary>
+            <p class="faq__a">{{ tr(f.a) }}</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -211,9 +234,64 @@ useCoursesJsonLd([course])
   margin-bottom: 1.25rem;
 }
 
+.faq__grid {
+  row-gap: 2rem;
+}
+
+.faq__title,
+.faq__list {
+  grid-column: 1 / -1;
+}
+
+.faq__list {
+  border-top: 2px solid var(--color-azul);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.125rem;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-tinta);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq__q::after {
+  content: '+';
+  flex: none;
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: var(--color-azul);
+}
+
+.faq__item[open] .faq__q::after {
+  content: '−';
+}
+
+.faq__a {
+  padding-bottom: 1.25rem;
+  max-width: var(--container-measure);
+  color: var(--color-pizarra);
+}
+
 @media (width >= 64rem) {
   .course__side { grid-column: 8 / -1; grid-row: 1; }
   .modules { grid-column: 1 / span 6; grid-row: 1; }
+  .faq__title { grid-column: 1 / span 4; }
+  .faq__list { grid-column: 6 / -1; }
 }
 
 @media (width < 40rem) {

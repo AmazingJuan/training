@@ -20,6 +20,8 @@ export interface Client {
   fullName?: string
   /** Former name, when the organisation has been renamed. */
   formerly?: string
+  /** Related news post / case study slug in /actualidad/. */
+  newsSlug?: string
 }
 
 /** Sector headings, in the order the current site uses. */
@@ -48,14 +50,14 @@ export const clients: Client[] = [
   { name: 'ESSA', sector: 'energia', logo: '/images/clientes/essa.png' },
   { name: 'EDEQ', sector: 'energia', logo: '/images/clientes/edeq.png' },
   { name: 'Emvarias', sector: 'energia', logo: '/images/clientes/emvarias.png' },
-  { name: 'ISA Energía', formerly: 'ISA Intercolombia', sector: 'energia', logo: '/images/clientes/isa-energia.png' },
+  { name: 'ISA Energía', formerly: 'ISA Intercolombia', sector: 'energia', logo: '/images/clientes/isa-energia.png', newsSlug: 'isa-intercolombia' },
   { name: 'XM', sector: 'energia', logo: '/images/clientes/xm.png' },
   { name: 'Enel Colombia', formerly: 'Codensa', sector: 'energia', logo: '/images/clientes/enel-colombia.png' },
   { name: 'Electricaribe', sector: 'energia', logo: '/images/clientes/electricaribe.png' },
   { name: 'Electrohuila', sector: 'energia', logo: '/images/clientes/electrohuila.png' },
-  { name: 'Urrá', sector: 'energia', logo: '/images/clientes/urra.png' },
+  { name: 'Urrá', sector: 'energia', logo: '/images/clientes/urra.png', newsSlug: 'auditoria-interna-sgi-urra-proyecto-solar-inti-1' },
   { name: 'Gensa', sector: 'energia', logo: '/images/clientes/gensa.png' },
-  { name: 'EBSA', sector: 'energia', logo: '/images/clientes/ebsa.png' },
+  { name: 'EBSA', sector: 'energia', logo: '/images/clientes/ebsa.png', newsSlug: 'la-empresa-de-energia-de-boyaca-ebsa-s-a-e-s-p' },
   { name: 'Empresa de Energía del Bajo Putumayo', sector: 'energia', logo: '/images/clientes/empresa-de-energia-del-bajo-putumayo.png' },
   { name: 'Enertolima', sector: 'energia', logo: '/images/clientes/enertolima.png' },
   { name: 'Cedenar', sector: 'energia', logo: '/images/clientes/cedenar.png' },
@@ -87,9 +89,9 @@ export const clients: Client[] = [
   { name: 'Clínica Zayma', sector: 'salud', logo: '/images/clientes/clinica-zayma.jpg' },
   { name: 'CIDET', sector: 'investigacion', logo: '/images/clientes/cidet.jpg' },
   { name: 'Consejo Nacional de Operación', sector: 'gobierno', logo: '/images/clientes/consejo-nacional-de-operacion.png' },
-  { name: 'Cámara de Comercio de Bogotá', sector: 'gobierno', logo: '/images/clientes/camara-de-comercio-de-bogota.png' },
+  { name: 'Cámara de Comercio de Bogotá', sector: 'gobierno', logo: '/images/clientes/camara-de-comercio-de-bogota.png', newsSlug: 'reconocimiento-camara-de-comercio-de-bogota' },
   { name: 'Cámara de Comercio de Medellín para Antioquia', sector: 'gobierno', logo: '/images/clientes/camara-de-comercio-de-medellin-para-antioquia.png' },
-  { name: 'Alcaldía de Girardota', sector: 'gobierno', logo: '/images/clientes/alcaldia-de-girardota.jpg' },
+  { name: 'Alcaldía de Girardota', sector: 'gobierno', logo: '/images/clientes/alcaldia-de-girardota.jpg', newsSlug: 'integracion-sistemas-de-gestion-alcaldia-de-girardota' },
   { name: 'Gobernación de Boyacá', sector: 'gobierno', logo: '/images/clientes/gobernacion-de-boyaca.jpg' },
   { name: 'Fábricas de Productividad', sector: 'gobierno', logo: '/images/clientes/fabricas-de-productividad.png' },
   { name: 'Fábrica de Licores de Antioquia', sector: 'industrial', logo: '/images/clientes/fabrica-de-licores-de-antioquia.png' },
@@ -100,7 +102,7 @@ export const clients: Client[] = [
   { name: 'Internexa', sector: 'telecomunicaciones', logo: '/images/clientes/internexa.png' },
   { name: 'Avantel', sector: 'telecomunicaciones', logo: '/images/clientes/avantel.jpg' },
   { name: 'Corantioquia', sector: 'ambiental', logo: '/images/clientes/corantioquia.jpg' },
-  { name: 'Cornare', sector: 'ambiental', logo: '/images/clientes/cornare.png' },
+  { name: 'Cornare', sector: 'ambiental', logo: '/images/clientes/cornare.png', newsSlug: 'participacion-en-el-programa-progresa-cornare' },
   { name: 'SAG', sector: 'ambiental', logo: '/images/clientes/sag.jpg' },
   { name: 'Mineros', sector: 'mineria', logo: '/images/clientes/mineros.png' },
   { name: 'Interservicios', sector: 'servicios', logo: '/images/clientes/interservicios.png' },

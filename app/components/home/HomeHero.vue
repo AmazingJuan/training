@@ -20,10 +20,8 @@ const copy = {
 const root = useTemplateRef<HTMLElement>('root')
 
 useMotion(root, ({ gsap }) => {
-  gsap.timeline({ defaults: { ease: 'power3.out' } })
-    .fromTo('.units__core', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.1)
-    .fromTo('.units__blade', { opacity: 0, rotation: -24, svgOrigin: '500 500' }, { opacity: 1, rotation: 0, svgOrigin: '500 500', duration: 1.1, stagger: 0.12 }, 0.2)
-    .fromTo('.hero__line', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.6)
+  // Subtle entrance without hiding initial paint (keeps homepage LCP immediate).
+  gsap.from('.units__blade', { rotation: -12, svgOrigin: '500 500', duration: 0.9, stagger: 0.08, ease: 'power3.out' })
 })
 </script>
 
@@ -112,20 +110,5 @@ useMotion(root, ({ gsap }) => {
     justify-self: start;
     align-self: center;
   }
-}
-</style>
-
-<style>
-/* Start state of the load sequence; only when motion is allowed (app.vue). */
-html.motion .hero__line,
-html.motion .units__blade,
-html.motion .units__core {
-  opacity: 0;
-  /* Safety net: if scripts are slow or fail, show everything anyway. */
-  animation: hero-fallback 0.01s 2.5s forwards;
-}
-
-@keyframes hero-fallback {
-  to { opacity: 1; }
 }
 </style>

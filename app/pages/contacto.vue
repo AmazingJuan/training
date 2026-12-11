@@ -5,12 +5,8 @@ import { courses } from '~/data/courses'
 import { findService } from '~/data/services'
 
 /**
- * Contact without a form (the company has no way to process web submissions
- * yet): the channels, and a map of the office. Links such as
- * /contacto?asunto=cotizacion&linea=hseq or ?asunto=formacion&programa=…
- * turn the e-mail and WhatsApp buttons into that request, with its subject
- * already written. The page is prerendered without a query string, so the
- * request is read after hydration.
+ * Contact and quotations: a direct single-step quotation form alongside
+ * WhatsApp, phone, email and an interactive map of the Medellín office.
  */
 const route = useRoute()
 const { tr, lang } = useLang()
@@ -18,10 +14,10 @@ const { tr, lang } = useLang()
 const copy = {
   title: { es: 'Contacto', en: 'Contact' },
   lede: {
-    es: 'Para solicitar una cotización o información sobre nuestros servicios, escríbanos o llámenos. Con gusto le atenderemos.',
-    en: 'To request a quotation or information about our services, write to us or call us. We will be glad to help.',
+    es: 'Solicite una cotización o información sobre auditoría, consultoría y formación. También puede escribirnos por WhatsApp o llamarnos.',
+    en: 'Request a quotation or information on auditing, consulting and training. You can also message us on WhatsApp or call us.',
   },
-  yourRequest: { es: 'Su solicitud', en: 'Your request' },
+  directTitle: { es: 'Canales directos', en: 'Direct channels' },
   write: { es: 'Escribir un correo', en: 'Send an email' },
   phones: { es: 'Teléfonos', en: 'Phone numbers' },
   email: { es: 'Correo electrónico', en: 'Email' },
@@ -37,40 +33,30 @@ const copy = {
 usePageSeo({
   title: tr({ es: 'Contacto y cotizaciones en Medellín', en: 'Contact and quotations, Medellín' }),
   description: tr({
-    es: 'Solicite una cotización o información sobre formación. Teléfonos, WhatsApp, correo electrónico y ubicación de nuestra sede en Medellín.',
-    en: 'Request a quotation or information about training. Phone, WhatsApp, email and the location of our offices in Medellín, Colombia.',
+    es: 'Solicite una cotización o información sobre formación. Formulario directo, teléfonos, WhatsApp, correo electrónico y ubicación de nuestra sede en Medellín.',
+    en: 'Request a quotation or information about training. Direct form, phone, WhatsApp, email and the location of our offices in Medellín, Colombia.',
   }),
 })
 
-/** The request the visitor came with, as an e-mail subject; always in Spanish, the company's language. */
-const request = ref<{ subject: string, label: string } | null>(null)
-onMounted(() => {
+const subjectText = computed(() => {
   const q = route.query
   const line = findService(String(q.linea ?? ''))
   const course = courses.find((c) => c.slug === q.programa)
-  if (course) {
-    request.value = { subject: `Información sobre el ${course.name.es.toLowerCase()}`, label: tr(course.name) }
-  }
-  else if (q.asunto === 'formacion') {
-    request.value = line
-      ? { subject: `Información sobre formación en ${line.name.es}`, label: `${tr({ es: 'Formación en', en: 'Training in' })} ${tr(line.name)}` }
-      : { subject: 'Información sobre formación', label: tr({ es: 'Información sobre formación', en: 'Information about training' }) }
-  }
-  else if (q.asunto === 'cotizacion') {
-    request.value = line
-      ? { subject: `Solicitud de cotización: ${line.name.es}`, label: `${tr({ es: 'Cotización en', en: 'Quotation for' })} ${tr(line.name)}` }
-      : { subject: 'Solicitud de cotización', label: tr({ es: 'Cotización de un servicio', en: 'Quotation for a service' }) }
-  }
+  if (course) return `Información sobre el ${course.name.es.toLowerCase()}`
+  if (q.asunto === 'formacion') return line ? `Información sobre formación en ${line.name.es}` : 'Información sobre formación'
+  if (q.asunto === 'cotizacion') return line ? `Solicitud de cotización: ${line.name.es}` : 'Solicitud de cotización'
+  return 'Contacto desde el sitio web'
 })
 
-// A short outline in the body, so the first e-mail already says what the company needs to reply.
 const mailto = computed(() => {
-  const subject = request.value?.subject ?? 'Contacto desde el sitio web'
   const body = 'Nombre:\nOrganización:\nTeléfono:\n\nQué necesitamos (norma, alcance, fecha prevista):\n'
-  return `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  return `mailto:${company.email}?subject=${encodeURIComponent(subjectText.value)}&body=${encodeURIComponent(body)}`
 })
+
 const whatsapp = computed(() => {
-  const text = request.value ? `Hola, escribo desde el sitio web. ${request.value.subject}.` : 'Hola, escribo desde el sitio web.'
+  const text = subjectText.value === 'Contacto desde el sitio web'
+    ? 'Hola, escribo desde el sitio web.'
+    : `Hola, escribo desde el sitio web. ${subjectText.value}.`
   return `${company.whatsapp.href}?text=${encodeURIComponent(text)}`
 })
 </script>
@@ -81,70 +67,71 @@ const whatsapp = computed(() => {
 
     <section class="contact" :aria-label="tr(copy.channels)">
       <div class="frame grid-page contact__grid">
-        <div class="contact__info">
-          <p v-if="request" class="request">
-            <span class="request__label">{{ tr(copy.yourRequest) }}</span>
-            {{ request.label }}
-          </p>
-
-          <div class="contact__actions">
-            <UiButton :href="mailto">
-              <template #icon><Mail aria-hidden="true" /></template>
-              {{ tr(copy.write) }}
-            </UiButton>
-            <UiButton :href="whatsapp" variant="outline" external>
-              <template #icon><MessageCircle aria-hidden="true" /></template>
-              WhatsApp
-            </UiButton>
-          </div>
-
-          <ul class="channels">
-            <li>
-              <Phone aria-hidden="true" />
-              <div>
-                <p class="channels__label">{{ tr(copy.phones) }}</p>
-                <a v-for="p in company.phones" :key="p.href" :href="p.href" class="channels__value">{{ tr({ es: p.display, en: p.intl }) }}</a>
-              </div>
-            </li>
-            <li>
-              <MessageCircle aria-hidden="true" />
-              <div>
-                <p class="channels__label">WhatsApp</p>
-                <a :href="whatsapp" target="_blank" rel="noopener" class="channels__value">{{ company.whatsapp.display }}</a>
-              </div>
-            </li>
-            <li>
-              <Mail aria-hidden="true" />
-              <div>
-                <p class="channels__label">{{ tr(copy.email) }}</p>
-                <a :href="mailto" class="channels__value channels__email">{{ company.email.split('@')[0] }}@<wbr>{{ company.email.split('@')[1] }}</a>
-              </div>
-            </li>
-            <li>
-              <MapPin aria-hidden="true" />
-              <div>
-                <p class="channels__label">{{ tr(copy.office) }}</p>
-                <p class="channels__value">
-                  {{ company.address.building }}, {{ tr(company.address.office).toLowerCase() }}<br>{{ company.address.street }}<br>{{ company.address.area }}, {{ company.address.city }}<template v-if="lang === 'en'">, Colombia</template>
-                </p>
-                <a :href="company.address.mapUrl" target="_blank" rel="noopener" class="link channels__directions">
-                  <Navigation aria-hidden="true" />{{ tr(copy.directions) }}<span class="visually-hidden"> {{ tr(copy.maps) }}</span>
-                </a>
-              </div>
-            </li>
-          </ul>
-
+        <div class="contact__form">
+          <ContactForm />
           <p class="pqrs muted">{{ tr(copy.pqrsA) }} <NuxtLinkLocale to="/pqrs" class="link">{{ tr(copy.pqrsLink) }}</NuxtLinkLocale>.</p>
         </div>
 
-        <div class="contact__map">
-          <h2 class="visually-hidden">{{ tr(copy.where) }}</h2>
-          <ClientOnly>
-            <ContactMap />
-            <template #fallback>
-              <div class="map-placeholder" />
-            </template>
-          </ClientOnly>
+        <div class="contact__side">
+          <div class="direct-box">
+            <h2 class="subheading direct-box__title">{{ tr(copy.directTitle) }}</h2>
+            <div class="contact__actions">
+              <UiButton :href="whatsapp" external>
+                <template #icon><MessageCircle aria-hidden="true" /></template>
+                WhatsApp
+              </UiButton>
+              <UiButton :href="mailto" variant="outline">
+                <template #icon><Mail aria-hidden="true" /></template>
+                {{ tr(copy.write) }}
+              </UiButton>
+            </div>
+
+            <ul class="channels">
+              <li>
+                <Phone aria-hidden="true" />
+                <div>
+                  <p class="channels__label">{{ tr(copy.phones) }}</p>
+                  <a v-for="p in company.phones" :key="p.href" :href="p.href" class="channels__value">{{ tr({ es: p.display, en: p.intl }) }}</a>
+                </div>
+              </li>
+              <li>
+                <MessageCircle aria-hidden="true" />
+                <div>
+                  <p class="channels__label">WhatsApp</p>
+                  <a :href="whatsapp" target="_blank" rel="noopener" class="channels__value">{{ company.whatsapp.display }}</a>
+                </div>
+              </li>
+              <li>
+                <Mail aria-hidden="true" />
+                <div>
+                  <p class="channels__label">{{ tr(copy.email) }}</p>
+                  <a :href="mailto" class="channels__value channels__email">{{ company.email.split('@')[0] }}@<wbr>{{ company.email.split('@')[1] }}</a>
+                </div>
+              </li>
+              <li>
+                <MapPin aria-hidden="true" />
+                <div>
+                  <p class="channels__label">{{ tr(copy.office) }}</p>
+                  <p class="channels__value">
+                    {{ company.address.building }}, {{ tr(company.address.office).toLowerCase() }}<br>{{ company.address.street }}<br>{{ company.address.area }}, {{ company.address.city }}<template v-if="lang === 'en'">, Colombia</template>
+                  </p>
+                  <a :href="company.address.mapUrl" target="_blank" rel="noopener" class="link channels__directions">
+                    <Navigation aria-hidden="true" />{{ tr(copy.directions) }}<span class="visually-hidden"> {{ tr(copy.maps) }}</span>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact__map">
+            <h2 class="visually-hidden">{{ tr(copy.where) }}</h2>
+            <ClientOnly>
+              <ContactMap />
+              <template #fallback>
+                <div class="map-placeholder" />
+              </template>
+            </ClientOnly>
+          </div>
         </div>
       </div>
     </section>
@@ -160,28 +147,26 @@ const whatsapp = computed(() => {
   row-gap: 3rem;
 }
 
-.contact__info,
-.contact__map {
+.contact__form,
+.contact__side {
   grid-column: 1 / -1;
 }
 
-.request {
+.contact__side {
   display: grid;
-  gap: 0.25rem;
-  margin-bottom: 1.5rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--color-azul);
-  border-radius: var(--radius-control);
-  background: var(--color-nube);
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--color-tinta);
+  align-content: start;
+  gap: 2rem;
 }
 
-.request__label {
-  font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  color: var(--color-azul-hondo);
+.direct-box {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.direct-box__title {
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  color: var(--color-tinta);
 }
 
 .contact__actions {
@@ -192,9 +177,8 @@ const whatsapp = computed(() => {
 
 .channels {
   display: grid;
-  gap: 1.5rem;
-  margin-top: 2.5rem;
-  padding-top: 2rem;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
   border-top: 2px solid var(--color-azul);
 }
 
@@ -219,7 +203,7 @@ const whatsapp = computed(() => {
 
 .channels__value {
   display: block;
-  font-size: var(--text-lg);
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-tinta);
   text-decoration: none;
@@ -232,7 +216,6 @@ a.channels__value:hover {
 }
 
 .channels__email {
-  font-size: var(--text-base);
   overflow-wrap: anywhere;
 }
 
@@ -250,7 +233,7 @@ a.channels__value:hover {
 }
 
 .pqrs {
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   font-size: var(--text-sm);
 }
 
@@ -267,12 +250,7 @@ a.channels__value:hover {
 }
 
 @media (width >= 64rem) {
-  .contact__info { grid-column: 1 / span 5; }
-  .contact__map {
-    grid-column: 6 / -1;
-    position: sticky;
-    top: calc(var(--header-offset) + 1.5rem);
-    align-self: start;
-  }
+  .contact__form { grid-column: 1 / span 6; }
+  .contact__side { grid-column: 8 / -1; }
 }
 </style>

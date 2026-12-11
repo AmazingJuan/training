@@ -25,6 +25,8 @@ export interface Course {
   /** Brochure of the last edition; none while the company prepares a new one (Acta MC7). */
   brochure?: string
   line?: string
+  /** Frequently asked questions for visitors and FAQPage structured data. */
+  faqs: { q: Loc, a: Loc }[]
   /** Search title (60 characters at most) and description, worded the way the program is searched. */
   seo: { title: Loc, description: Loc }
 }
@@ -73,6 +75,43 @@ export const courses: Course[] = [
     ],
     material: { es: 'Norma ISO 55001:2024 original', en: 'Original copy of ISO 55001:2024' },
     line: 'gestion-de-activos',
+    faqs: [
+      {
+        q: { es: '¿El diplomado incluye certificación como auditor líder ISO 55001:2024?', en: 'Does the diploma include ISO 55001:2024 lead auditor certification?' },
+        a: {
+          es: 'Sí. Al cursar el diplomado obtiene la certificación de Diplomado en gestión de activos y puede optar de forma adicional por la segunda titulación como Auditor líder ISO 55001:2024.',
+          en: 'Yes. Participants earn the Diploma in asset management and can optionally obtain the second qualification as an ISO 55001:2024 lead auditor.',
+        },
+      },
+      {
+        q: { es: '¿Cuál es la duración, modalidad y horario del diplomado?', en: 'What is the duration, format and schedule of the program?' },
+        a: {
+          es: 'Son 120 horas distribuidas en 30 sesiones virtuales en directo (en español), martes, miércoles y jueves de 6:00 p. m. a 10:00 p. m. y sábados de 8:00 a. m. a 12:00 m. (hora de Colombia).',
+          en: 'The program runs for 120 hours across 30 live online sessions (taught in Spanish), on Tuesdays, Wednesdays and Thursdays from 6:00 p.m. to 10:00 p.m. and Saturdays from 8:00 a.m. to 12:00 noon (Colombia time).',
+        },
+      },
+      {
+        q: { es: '¿Se requieren conocimientos previos en gestión de activos o ISO 55001?', en: 'Is prior knowledge of asset management or ISO 55001 required?' },
+        a: {
+          es: 'No se requieren conocimientos previos. El programa inicia desde la formulación del proyecto y los fundamentos de ISO 55001 hasta la planeación estratégica (PEGA–SAMP), táctica, operativa y auditoría.',
+          en: 'No prior knowledge is required. The curriculum starts with project formulation and ISO 55001 foundations and progresses through strategic (SAMP), tactical and operational planning and auditing.',
+        },
+      },
+      {
+        q: { es: '¿Qué material normativo entrega el diplomado?', en: 'What standards material is included?' },
+        a: {
+          es: 'El programa incluye un ejemplar original de la norma ISO 55001:2024 para cada participante.',
+          en: 'The program includes an original copy of ISO 55001:2024 for each participant.',
+        },
+      },
+      {
+        q: { es: '¿Cómo puedo inscribirme o solicitar una cohorte cerrada para mi empresa?', en: 'How can I enrol or request a private cohort for my organization?' },
+        a: {
+          es: 'Puede solicitar fechas de la próxima cohorte, tarifas y condiciones de inscripción abierta o empresarial a través de nuestro formulario de contacto o por WhatsApp.',
+          en: 'You can request upcoming cohort dates, fees and open or in-company enrolment terms through our contact form or via WhatsApp.',
+        },
+      },
+    ],
   },
   {
     slug: 'diplomado-sostenibilidad',
@@ -115,5 +154,35 @@ export const courses: Course[] = [
     ],
     material: { es: 'Norma ISO 14064-1 original', en: 'Original copy of ISO 14064-1' },
     line: 'hseq',
+    faqs: [
+      {
+        q: { es: '¿Qué certificaciones otorga el Diplomado en sostenibilidad?', en: 'What credentials does the Sustainability diploma award?' },
+        a: {
+          es: 'Otorga la certificación de Diplomado en sostenibilidad y la competencia como Auditor interno en huella de carbono bajo ISO 14064-1 y GTC 19011.',
+          en: 'It awards the Diploma in sustainability and the carbon footprint internal auditor qualification under ISO 14064-1 and GTC 19011.',
+        },
+      },
+      {
+        q: { es: '¿Cuál es la duración y modalidad del programa?', en: 'What is the duration and format of the program?' },
+        a: {
+          es: 'Tiene una duración de 94 horas en 24 sesiones virtuales en directo (en español), martes, miércoles y jueves de 6:00 p. m. a 10:00 p. m. (hora de Colombia).',
+          en: 'It consists of 94 hours across 24 live online sessions (taught in Spanish), on Tuesdays, Wednesdays and Thursdays from 6:00 p.m. to 10:00 p.m. (Colombia time).',
+        },
+      },
+      {
+        q: { es: '¿Se requiere experiencia previa en sostenibilidad o huella de carbono?', en: 'Is prior experience in sustainability or carbon footprinting required?' },
+        a: {
+          es: 'No se requieren conocimientos previos. Incluye fundamentos de sostenibilidad, gestión ambiental y riesgos, responsabilidad social, gobernanza, cuantificación de GEI y auditoría interna.',
+          en: 'No prior knowledge is required. It covers sustainability foundations, environmental risk management, social responsibility, governance, GHG quantification and internal auditing.',
+        },
+      },
+      {
+        q: { es: '¿El diplomado incluye copia de la norma?', en: 'Does the program include a copy of the standard?' },
+        a: {
+          es: 'Sí, incluye un ejemplar original de la norma ISO 14064-1 para cada participante.',
+          en: 'Yes, it includes an original copy of ISO 14064-1 for each participant.',
+        },
+      },
+    ],
   },
 ]

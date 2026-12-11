@@ -223,10 +223,10 @@ export const services: ServiceLine[] = [
     keyword: { es: 'ISO 9001, 14001 y 45001', en: 'ISO 9001, 14001 and 45001' },
     sourcePdf: pdf('hseq.pdf'),
     seo: {
-      title: { es: 'Consultoría y auditoría HSEQ: ISO 9001, 14001 y 45001', en: 'HSEQ consulting and auditing: ISO 9001, 14001 and 45001' },
+      title: { es: 'Consultoría y auditoría HSEQ: ISO 9001, 14001, 45001 y SST', en: 'HSEQ & OHS consulting and auditing: ISO 9001, 14001, 45001' },
       description: {
-        es: 'Auditoría interna, consultoría y formación en ISO 9001, 14001 y 45001, Decreto 1072 y MIPG, para empresas y entidades públicas de toda Colombia.',
-        en: 'Internal auditing, consulting and training in ISO 9001, 14001 and 45001, Decree 1072 and MIPG, for companies and public entities throughout Colombia.',
+        es: 'Auditoría interna, consultoría y cursos de auditor HSEQ en Colombia: ISO 9001, 14001, 45001, SG-SST (Decreto 1072, Res. 0312) y MIPG.',
+        en: 'Internal auditing, consulting and HSEQ auditor training in Colombia: ISO 9001, 14001, 45001, OHS (Decree 1072, Res. 0312) and MIPG.',
       },
     },
   },

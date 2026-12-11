@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# Avoid crawling parameterized quotation CTA variants (canonical is /contacto).
+Disallow: /contacto?*
+Disallow: /en/contacto?*
 
 # The internal page (/intranet) is excluded with a noindex meta tag,
 # which crawlers can only read if the page is not blocked here.

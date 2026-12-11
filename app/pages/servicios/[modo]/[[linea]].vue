@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { FileText, ChevronLeft, ChevronRight } from '@lucide/vue'
+import { FileText, ChevronLeft, ChevronRight, GraduationCap } from '@lucide/vue'
 import { modes, services, findMode, findService, countOffers, servicePath, servicesLabel } from '~/data/services'
 import type { ModeId } from '~/data/services'
+import { courses } from '~/data/courses'
 
 /**
  * Service explorer: unit (auditoría / consultoría / formación) → line →
@@ -32,6 +33,7 @@ const modeIn = (l: { short: Loc, name: Loc }) => `${mName.value} ${lang.value ==
 const at = line ? lines.findIndex((l) => l.slug === line.slug) : -1
 const prev = at > 0 ? lines[at - 1] : undefined
 const next = at >= 0 && at < lines.length - 1 ? lines[at + 1] : undefined
+const featuredCourse = modeId === 'formacion' && line ? courses.find((c) => c.line === line.slug) : undefined
 
 const copy = {
   services: { es: 'Servicios', en: 'Services' },
@@ -39,6 +41,8 @@ const copy = {
   choose: { es: 'Seleccione la línea', en: 'Choose a line' },
   hint: { es: 'Para recibir una propuesta, solicite una cotización y cuéntenos qué necesita.', en: 'For a proposal, request a quotation and tell us what you need.' },
   proposal: { es: 'Solicitar cotización', en: 'Request a quotation' },
+  featuredLabel: { es: 'Diplomado destacado · Inscripciones abiertas', en: 'Featured diploma · Enrolment open' },
+  featuredLink: { es: 'Ver contenido y certificación del diplomado', en: 'View diploma curriculum and certification' },
   all: { es: 'Todo sobre', en: 'All about' },
   pdf: { es: 'Portafolio (PDF)', en: 'Portfolio (PDF, in Spanish)' },
   otherLines: { es: 'Otras líneas', en: 'Other lines' },
@@ -65,7 +69,12 @@ const searchUnit: Record<ModeId, Loc> = {
   consultoria: { es: 'Consultoría y asesoría', en: 'Consulting and advisory' },
   formacion: { es: 'Cursos', en: 'Courses' },
 }
-const seoTitle = (l: { short: Loc, name: Loc, keyword: Loc }) => {
+const seoTitle = (l: { slug: string, short: Loc, name: Loc, keyword: Loc }) => {
+  if (modeId === 'formacion' && l.slug === 'hseq') {
+    return lang.value === 'en'
+      ? 'HSEQ internal auditor courses: ISO 9001, 14001 & 45001'
+      : 'Cursos de auditor interno HSEQ: ISO 9001, 14001 y 45001'
+  }
   const unit = tr(searchUnit[modeId])
   const prep = lang.value === 'en' ? (modeId === 'formacion' ? 'in' : 'for') : 'en'
   const options = [
@@ -156,6 +165,19 @@ usePageSeo(line
 
       <section v-if="line" class="panel" aria-labelledby="panel-title">
         <h2 id="panel-title" class="visually-hidden">{{ panelTitle }}</h2>
+        <div v-if="featuredCourse" class="diploma-callout">
+          <div class="diploma-callout__head">
+            <GraduationCap aria-hidden="true" />
+            <span class="diploma-callout__kicker">{{ tr(copy.featuredLabel) }}</span>
+          </div>
+          <p class="diploma-callout__title">{{ tr(featuredCourse.name) }}</p>
+          <p class="diploma-callout__meta">
+            {{ featuredCourse.hours }} h · {{ tr(featuredCourse.mode) }} · {{ featuredCourse.awards.map(tr).join(' / ') }}
+          </p>
+          <div class="diploma-callout__actions">
+            <UiButton :to="`/cursos-y-formaciones/${featuredCourse.slug}`">{{ tr(copy.featuredLink) }}</UiButton>
+          </div>
+        </div>
         <p class="panel__hint">
           {{ servicesLabel(countOffers(line, modeId), lang) }}. {{ tr(copy.hint) }}
         </p>
@@ -355,6 +377,52 @@ usePageSeo(line
 .panel__hint {
   margin-bottom: 1.5rem;
   color: var(--color-pizarra);
+}
+
+.diploma-callout {
+  display: grid;
+  gap: 0.625rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--color-nube);
+  border: 1px solid color-mix(in srgb, var(--color-azul) 30%, var(--color-linea));
+  border-left: 4px solid var(--color-azul);
+  border-radius: var(--radius-control);
+}
+
+.diploma-callout__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-azul-hondo);
+}
+
+.diploma-callout__head svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.diploma-callout__kicker {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.diploma-callout__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: 700;
+  color: var(--color-tinta);
+}
+
+.diploma-callout__meta {
+  font-size: var(--text-sm);
+  color: var(--color-pizarra);
+}
+
+.diploma-callout__actions {
+  margin-top: 0.5rem;
 }
 
 .panel__search {
