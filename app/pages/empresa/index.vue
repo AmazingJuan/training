@@ -3,10 +3,10 @@ import { purpose, values, principles, agreements, sgiDocuments, presence } from 
 
 const { tr, lang, list } = useLang()
 usePageSeo({
-  title: tr({ es: 'Quiénes somos', en: 'About us' }),
+  title: tr({ es: 'Quiénes somos: auditoría y formación', en: 'About us: auditing and training' }),
   description: tr({
-    es: 'Propósito empresarial, presencia en 21 departamentos de Colombia y en Centroamérica, valores y principios de Training Corporation S.A.S.',
-    en: 'Corporate purpose, presence in 21 Colombian departments and in Central America, values and principles of Training Corporation S.A.S.',
+    es: 'Propósito empresarial, certificaciones ISO 9001 e ISO 45001, presencia en 21 departamentos de Colombia y Centroamérica, valores y principios.',
+    en: 'Corporate purpose, ISO 9001 and ISO 45001 certifications, presence across 21 Colombian departments and Central America, values and principles.',
   }),
   image: '/images/fotos/edificio-colmena.jpg',
 })

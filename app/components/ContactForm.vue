@@ -267,7 +267,7 @@ function reset() {
         :label="tr(copy.message)"
         name="mensaje"
         type="textarea"
-        required
+        :required="!selectedValue"
         :hint="tr(copy.messageHint)"
         :error="errors.mensaje"
       />

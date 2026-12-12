@@ -338,8 +338,8 @@ export const news: NewsPost[] = [
         es: 'Acompañamos a empresas y entidades públicas en la implementación, preparación para certificación NTC-ISO 45001:2018 y auditoría interna al SG-SST (Decreto 1072 de 2015 y Resolución 0312 de 2019).',
         en: 'We support companies and public entities with NTC-ISO 45001:2018 implementation, certification readiness and internal OHS audits (Decree 1072 of 2015 and Resolution 0312 of 2019).',
       },
-      primary: { label: { es: 'Auditoría e implementación HSEQ / SST', en: 'HSEQ / OHS auditing & consulting' }, to: '/portafolio-de-servicios/hseq' },
-      secondary: { label: { es: 'Solicitar cotización', en: 'Request a quotation' }, to: '/contacto?asunto=cotizacion&linea=hseq' },
+      primary: { label: { es: 'Guía SG-SST e ISO 45001', en: 'SG-SST & ISO 45001 guide' }, to: '/guias/auditoria-interna-sg-sst-iso-45001-colombia' },
+      secondary: { label: { es: 'Auditoría e implementación HSEQ / SST', en: 'HSEQ / OHS auditing & consulting' }, to: '/portafolio-de-servicios/hseq' },
     },
     blocks: [
       p(

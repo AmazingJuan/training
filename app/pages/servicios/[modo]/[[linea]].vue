@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { FileText, ChevronLeft, ChevronRight, GraduationCap } from '@lucide/vue'
+import { FileText, ChevronLeft, ChevronRight, GraduationCap, BookOpen } from '@lucide/vue'
 import { modes, services, findMode, findService, countOffers, servicePath, servicesLabel } from '~/data/services'
 import type { ModeId } from '~/data/services'
 import { courses } from '~/data/courses'
+import { guidesForLine } from '~/data/guides'
 
 /**
  * Service explorer: unit (auditoría / consultoría / formación) → line →
@@ -34,6 +35,7 @@ const at = line ? lines.findIndex((l) => l.slug === line.slug) : -1
 const prev = at > 0 ? lines[at - 1] : undefined
 const next = at >= 0 && at < lines.length - 1 ? lines[at + 1] : undefined
 const featuredCourse = modeId === 'formacion' && line ? courses.find((c) => c.line === line.slug) : undefined
+const lineGuides = line ? guidesForLine(line.slug) : []
 
 const copy = {
   services: { es: 'Servicios', en: 'Services' },
@@ -43,6 +45,7 @@ const copy = {
   proposal: { es: 'Solicitar cotización', en: 'Request a quotation' },
   featuredLabel: { es: 'Diplomado destacado · Inscripciones abiertas', en: 'Featured diploma · Enrolment open' },
   featuredLink: { es: 'Ver contenido y certificación del diplomado', en: 'View diploma curriculum and certification' },
+  guide: { es: 'Guía técnica:', en: 'Technical guide:' },
   all: { es: 'Todo sobre', en: 'All about' },
   pdf: { es: 'Portafolio (PDF)', en: 'Portfolio (PDF, in Spanish)' },
   otherLines: { es: 'Otras líneas', en: 'Other lines' },
@@ -101,12 +104,17 @@ const unitNoun: Record<ModeId, Loc> = {
 usePageSeo(line
   ? {
       title: seoTitle(line),
-      description: fitList(
-        lang.value === 'en'
-          ? `${countOffers(line, modeId)} ${unitNoun[modeId].en} ${countOffers(line, modeId) === 1 ? 'service' : 'services'} for ${lineName(line)} (${line.keyword.en}): `
-          : `${servicesLabel(countOffers(line, modeId))} de ${unitNoun[modeId].es} en ${lineName(line)} (${line.keyword.es}): `,
-        line.offers[modeId].flatMap((g) => g.items).map(tr),
-      ),
+      description: modeId === 'formacion' && line.slug === 'hseq'
+        ? tr({
+            es: 'Cursos en Colombia para formar y calificar auditores internos HSEQ en ISO 9001, ISO 14001, ISO 45001, SG-SST (Decreto 1072) e ISO 19011, virtuales o presenciales.',
+            en: 'Courses in Colombia to train and qualify internal HSEQ auditors in ISO 9001, ISO 14001, ISO 45001, OHS (Decree 1072) and ISO 19011, online or on site.',
+          })
+        : fitList(
+            lang.value === 'en'
+              ? `${countOffers(line, modeId)} ${unitNoun[modeId].en} ${countOffers(line, modeId) === 1 ? 'service' : 'services'} for ${lineName(line)} (${line.keyword.en}): `
+              : `${servicesLabel(countOffers(line, modeId))} de ${unitNoun[modeId].es} en ${lineName(line)} (${line.keyword.es}): `,
+            line.offers[modeId].flatMap((g) => g.items).map(tr),
+          ),
     }
   : {
       title: tr(modeTitles[modeId]),
@@ -188,6 +196,11 @@ usePageSeo(line
           </UiButton>
           <NuxtLinkLocale :to="`/portafolio-de-servicios/${line.slug}`" class="link">{{ tr(copy.all) }} {{ shortName(line) }}</NuxtLinkLocale>
           <a :href="line.sourcePdf" class="link panel__pdf" target="_blank" rel="noopener"><FileText aria-hidden="true" />{{ tr(copy.pdf) }}</a>
+        </div>
+        <div v-if="lineGuides.length" class="panel__guides">
+          <NuxtLinkLocale v-for="g in lineGuides" :key="g.slug" :to="`/guias/${g.slug}`" class="link panel__guide">
+            <BookOpen aria-hidden="true" /><span><strong>{{ tr(copy.guide) }}</strong> {{ tr(g.title) }}</span>
+          </NuxtLinkLocale>
         </div>
         <nav class="pager" :aria-label="tr(copy.otherLines)">
           <NuxtLinkLocale v-if="prev" :to="servicePath(modeId, prev.slug)" class="pager__link" rel="prev">
@@ -423,6 +436,28 @@ usePageSeo(line
 
 .diploma-callout__actions {
   margin-top: 0.5rem;
+}
+
+.panel__guides {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-linea);
+}
+
+.panel__guide {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: var(--text-sm);
+}
+
+.panel__guide svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
 }
 
 .panel__search {

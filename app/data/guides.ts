@@ -67,8 +67,8 @@ export const guides: Guide[] = [
         heading: { es: 'Por qué ISO 55001 es estratégica en Colombia', en: 'Why ISO 55001 matters in Colombia' },
         paragraphs: [
           {
-            es: 'En organizaciones intensivas en activos —especialmente operadores de red, transmisores, generadores de energía y sistemas de alumbrado público— la gestión de activos dejó de ser una buena práctica opcional para convertirse en un eje regulatorio y financiero.',
-            en: 'For asset-intensive organizations—especially electricity network operators, transmission and generation companies, and public lighting systems—asset management is no longer optional: it is a core regulatory and financial pillar.',
+            es: 'En organizaciones intensivas en activos (operadores de red, transmisores, generadores de energía y sistemas de alumbrado público), la gestión de activos dejó de ser una buena práctica opcional para convertirse en un eje regulatorio y financiero.',
+            en: 'For asset-intensive organizations (electricity network operators, transmission and generation companies, and public lighting systems), asset management is no longer optional: it is a core regulatory and financial pillar.',
           },
           {
             es: 'En Colombia, resoluciones como la CREG 015 de 2018 (para operadores de red) y la Resolución CREG 101 013 (para alumbrado público) exigen demostrar que los activos críticos se gestionan durante todo su ciclo de vida equilibrando costo, riesgo y desempeño.',
@@ -205,7 +205,7 @@ export const guides: Guide[] = [
     },
     seo: {
       title: {
-        es: 'Auditoría interna SG-SST e ISO 45001: Decreto 1072 y Res. 0312',
+        es: 'Auditoría SG-SST e ISO 45001 en Colombia: Decreto 1072',
         en: 'SG-SST & ISO 45001 internal audit in Colombia: Decree 1072',
       },
       description: {
@@ -237,8 +237,8 @@ export const guides: Guide[] = [
         heading: { es: 'Aspectos críticos que verifica una auditoría interna de SST', en: 'Critical areas verified in an internal OHS audit' },
         paragraphs: [
           {
-            es: 'Más allá de comprobar carpetas documentales, una auditoría interna rigurosa contrasta el sistema contra la realidad operativa mediante entrevistas, inspección de áreas y observación en campo:',
-            en: 'Beyond reviewing folders, a rigorous internal audit tests the system against operational reality through interviews, workplace inspections and field observation:',
+            es: 'En lugar de limitarse a revisar carpetas documentales, una auditoría interna rigurosa contrasta el sistema contra la realidad operativa mediante entrevistas, inspección de áreas y observación en campo:',
+            en: 'Instead of reviewing folders alone, a thorough internal audit tests the system against operational reality through interviews, workplace inspections and field observation:',
           },
         ],
         bullets: [
@@ -288,7 +288,7 @@ export const guides: Guide[] = [
         q: { es: '¿Quién puede realizar la auditoría interna anual del SG-SST en Colombia?', en: 'Who can conduct the annual SG-SST internal audit in Colombia?' },
         a: {
           es: 'Conforme al Decreto 1072 de 2015, la auditoría debe ser planificada con participación del COPASST y ejecutada por personas idóneas e independientes de la actividad auditada, ya sean auditores internos calificados o una firma auditora externa independiente.',
-          en: 'Under Decree 1072 of 2015, the audit must be planned with COPASST participation and carried out by competent personnel independent from the audited activity—either qualified internal auditors or an independent external audit firm.',
+          en: 'Under Decree 1072 of 2015, the audit must be planned with COPASST participation and carried out by competent personnel independent from the audited activity, either qualified internal auditors or an independent external audit firm.',
         },
       },
       {
@@ -357,8 +357,8 @@ export const guides: Guide[] = [
         heading: { es: 'Qué enseña una buena formación basada en GTC-ISO 19011:2018', en: 'What effective GTC-ISO 19011:2018 training covers' },
         paragraphs: [
           {
-            es: 'Un curso práctico de auditores internos HSEQ debe ir más allá de leer los numerales de cada norma; debe entrenar criterio auditor mediante talleres y casos aplicados a la operación real:',
-            en: 'A practical internal HSEQ auditor course goes beyond reading clause numbers—it builds audit judgment through workshops and real operational cases:',
+            es: 'Un curso práctico de auditores internos HSEQ no se limita a leer los numerales de cada norma: entrena criterio auditor mediante talleres y casos aplicados a la operación real:',
+            en: 'A practical internal HSEQ auditor course does not stop at reading clause numbers; it builds audit judgment through workshops and real operational cases:',
           },
         ],
         bullets: [
@@ -459,8 +459,8 @@ export const guides: Guide[] = [
         heading: { es: 'Qué exige la versión ISO/IEC 27001:2022', en: 'What ISO/IEC 27001:2022 requires' },
         paragraphs: [
           {
-            es: 'La actualización ISO/IEC 27001:2022 reorganizó los controles del Anexo A en cuatro grandes bloques temáticos —organizacionales, de personas, físicos y tecnológicos— e incorporó controles clave frente a amenazas actuales como inteligencia de amenazas, seguridad en servicios en la nube, preparación para la continuidad de negocio y prevención de fuga de datos.',
-            en: 'ISO/IEC 27001:2022 reorganized Annex A into four themes—organizational, people, physical and technological—and introduced key controls addressing modern threats including threat intelligence, cloud service security, ICT readiness for business continuity and data leakage prevention.',
+            es: 'La actualización ISO/IEC 27001:2022 reorganizó los controles del Anexo A en cuatro grandes bloques temáticos (organizacionales, de personas, físicos y tecnológicos) e incorporó controles clave frente a amenazas actuales como inteligencia de amenazas, seguridad en servicios en la nube, preparación para la continuidad de negocio y prevención de fuga de datos.',
+            en: 'ISO/IEC 27001:2022 reorganized Annex A into four themes (organizational, people, physical and technological) and introduced key controls addressing current threats including threat intelligence, cloud service security, ICT readiness for business continuity and data leakage prevention.',
           },
         ],
       },

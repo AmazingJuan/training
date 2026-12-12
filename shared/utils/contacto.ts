@@ -44,7 +44,8 @@ export function validateContact(r: ContactRequest, lang: Lang = 'es'): ContactEr
   if (!emailPattern.test(r.correo.trim())) e.correo = m('correo')
   const digits = r.telefono.replace(/\D/g, '')
   if (r.telefono.trim() && (!/^[\d\s()+-]+$/.test(r.telefono) || digits.length < 7 || digits.length > 15)) e.telefono = m('telefono')
-  if (r.mensaje.trim().length < 10) e.mensaje = m('mensaje')
+  // Free-text message is optional when a specific service/diploma is selected (CRO: minimize required fields).
+  if (!r.servicio.trim() && r.mensaje.trim().length < 10) e.mensaje = m('mensaje')
   if (r.mensaje.length > 3000) e.mensaje = m('largo')
   if (!r.datos) e.datos = m('datos')
   return e

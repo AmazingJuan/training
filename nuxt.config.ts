@@ -226,6 +226,7 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
         { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'alternate', type: 'text/plain', title: 'LLMs', href: '/llms.txt' },
       ],
       meta: [{ name: 'theme-color', content: '#0072AF' }],
     },

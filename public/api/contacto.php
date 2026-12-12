@@ -79,7 +79,7 @@ $digits = strlen(preg_replace('/\D/', '', $r['telefono']));
 if (trim($r['telefono']) !== '' && (!preg_match('/^[\d\s()+-]+$/', $r['telefono']) || $digits < 7 || $digits > 15)) {
     $errors['telefono'] = $m('telefono');
 }
-if ($len($r['mensaje']) < 10) $errors['mensaje'] = $m('mensaje');
+if (trim($r['servicio']) === '' && $len($r['mensaje']) < 10) $errors['mensaje'] = $m('mensaje');
 if (mb_strlen($r['mensaje']) > 3000) $errors['mensaje'] = $m('largo');
 if (!$r['datos']) $errors['datos'] = $m('datos');
 
@@ -143,7 +143,7 @@ $lines = [
     'Idioma del sitio: ' . strtoupper($r['idioma']),
     '',
     'Mensaje:',
-    trim($r['mensaje']),
+    trim($r['mensaje']) !== '' ? trim($r['mensaje']) : '(Sin comentarios adicionales; solicitó información del servicio indicado.)',
     '',
     str_repeat('-', 60),
     'Autorización tratamiento de datos (Ley 1581): Sí',

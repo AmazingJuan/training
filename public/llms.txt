@@ -1,0 +1,40 @@
+# Training Corporation S.A.S.
+
+> Empresa colombiana con sede en Medellín especializada en auditoría interna, consultoría y formación empresarial en normas ISO, gestión de activos, regulación del sector eléctrico (CREG / C.N.O.), seguridad de la información, laboratorios y eficiencia energética. Presencia en 21 departamentos de Colombia y 4 países de Centroamérica (Guatemala, El Salvador, Nicaragua y Costa Rica).
+
+## Identidad y respaldo verificado
+- **Razón social:** Training Corporation S.A.S.
+- **Sede:** Carrera 43A n.º 1A Sur-29, Edificio Colmena, oficina 315, Avenida El Poblado, Medellín, Colombia.
+- **Certificaciones vigentes (Bureau Veritas):** ISO 9001:2015 (CO24.05728) e ISO 45001:2018 (CO24.05730), vigentes hasta el 10 de marzo de 2027.
+- **Membresía internacional:** Miembro corporativo de The Institute of Asset Management (IAM, n.º 4000083).
+- **Contacto:** gerencia@trainingcorporation.com.co | Teléfono: +57 (604) 574 25 90 | Móvil / WhatsApp: +57 321 707 9467
+- **Idiomas del sitio:** Español (raíz `/`) e Inglés (`/en`).
+
+## Diplomados virtuales en directo
+- [Diplomado en gestión de activos ISO 55001:2024](https://www.trainingcorporation.com.co/cursos-y-formaciones/diplomado-gestion-de-activos): 120 horas, 30 sesiones virtuales en vivo, norma ISO 55001:2024 original incluida y segunda titulación opcional como Auditor líder ISO 55001:2024.
+- [Diplomado en sostenibilidad](https://www.trainingcorporation.com.co/cursos-y-formaciones/diplomado-sostenibilidad): 94 horas, 24 sesiones virtuales en vivo, norma ISO 14064-1 original incluida y competencia como Auditor interno en huella de carbono.
+- [Catálogo de formación y diplomados](https://www.trainingcorporation.com.co/cursos-y-formaciones): Resumen de programas abiertos y formación empresarial.
+
+## Líneas de servicio (auditoría, consultoría y formación)
+- [Sistemas de gestión HSEQ y SG-SST](https://www.trainingcorporation.com.co/portafolio-de-servicios/hseq): ISO 9001, ISO 14001, ISO 45001, Decreto 1072 de 2015, Resolución 0312 de 2019 y MIPG.
+- [Gestión de activos ISO 55001:2024](https://www.trainingcorporation.com.co/portafolio-de-servicios/gestion-de-activos): Consultoría, auditoría interna y formación para operadores de red (CREG 015 de 2018), alumbrado público (Resolución 101 013) e industria.
+- [Servicios regulatorios CREG](https://www.trainingcorporation.com.co/portafolio-de-servicios/servicios-regulatorios): Verificaciones regulatorias del sector eléctrico (CREG 101 032, CREG 101 022, CREG 015, RETIE, RETILAP) e interventoría.
+- [Seguridad de la información y ciberseguridad](https://www.trainingcorporation.com.co/portafolio-de-servicios/seguridad-de-la-informacion-y-ciberseguridad): ISO/IEC 27001:2022, guía de ciberseguridad del C.N.O. (Acuerdo 1960 de 2025) y protección de datos personales (Ley 1581).
+- [Laboratorios y organismos de inspección](https://www.trainingcorporation.com.co/portafolio-de-servicios/laboratorios): ISO/IEC 17025 e ISO/IEC 17020.
+- [Eficiencia energética ISO 50001](https://www.trainingcorporation.com.co/portafolio-de-servicios/eficiencia-energetica): Diagnóstico, línea base, implementación y auditoría de sistemas de gestión de la energía.
+
+## Guías técnicas
+- [ISO 55001:2024 en Colombia: CREG 015 y preparación para auditoría](https://www.trainingcorporation.com.co/guias/iso-55001-2024-gestion-de-activos-colombia)
+- [Auditoría interna SG-SST e ISO 45001 en Colombia (Decreto 1072 y Res. 0312)](https://www.trainingcorporation.com.co/guias/auditoria-interna-sg-sst-iso-45001-colombia)
+- [Cómo formar auditores internos HSEQ (ISO 9001, 14001, 45001 e ISO 19011)](https://www.trainingcorporation.com.co/guias/formacion-auditores-internos-hseq-iso-19011)
+- [ISO/IEC 27001:2022 y ciberseguridad en el sector eléctrico (C.N.O. y Ley 1581)](https://www.trainingcorporation.com.co/guias/iso-27001-2022-ciberseguridad-sector-electrico-cno)
+
+## Empresa, clientes y contacto
+- [Quiénes somos](https://www.trainingcorporation.com.co/empresa): Propósito empresarial, valores, principios y cobertura geográfica.
+- [Nuestro equipo](https://www.trainingcorporation.com.co/empresa/equipo): Directores y profesionales responsables de cada unidad.
+- [Sistema de Gestión Integrado](https://www.trainingcorporation.com.co/empresa/sistema-de-gestion-integrado): Certificados ISO, licencia de SST, protección de datos y boletines informativos.
+- [Clientes](https://www.trainingcorporation.com.co/clientes): Organizaciones del sector eléctrico, industria, gobierno, educación y laboratorios en Colombia y Centroamérica.
+- [Actualidad](https://www.trainingcorporation.com.co/actualidad): Experiencias de auditoría y noticias institucionales (URRÁ, ISA Energía, EBSA, CORNARE).
+- [Contacto y cotizaciones](https://www.trainingcorporation.com.co/contacto): Formulario de cotización, teléfonos, WhatsApp y mapa de la sede.
+- [PQRS](https://www.trainingcorporation.com.co/pqrs): Canal de peticiones, quejas, reclamos, sugerencias y felicitaciones.
+- [Mapa del sitio XML](https://www.trainingcorporation.com.co/sitemap.xml)

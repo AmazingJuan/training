@@ -4,10 +4,10 @@ import { company } from '~/data/company'
 
 const { tr, lang } = useLang()
 usePageSeo({
-  title: tr({ es: 'Servicios de auditoría, consultoría y formación empresarial', en: 'Auditing, consulting and corporate training services' }),
+  title: tr({ es: 'Auditoría, consultoría y formación ISO en Colombia', en: 'ISO auditing, consulting and corporate training in Colombia' }),
   description: tr({
-    es: 'Auditoría, consultoría y formación en HSEQ, gestión de activos ISO 55001, regulación del sector eléctrico, seguridad de la información y laboratorios.',
-    en: 'Auditing, consulting and training in HSEQ, ISO 55001 asset management, electricity sector regulatory services, information security and laboratories.',
+    es: 'Servicios empresariales en Colombia: auditoría, consultoría y formación HSEQ, ISO 55001, regulación CREG, ISO 27001, laboratorios ISO 17025 e ISO 50001.',
+    en: 'Corporate services in Colombia: auditing, consulting and training in HSEQ, ISO 55001, CREG regulation, ISO 27001, ISO 17025 laboratories and ISO 50001.',
   }),
 })
 const copy = {
