@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Download } from '@lucide/vue'
+import { Download, MessageCircle } from '@lucide/vue'
+import { company } from '~/data/company'
 import { courses } from '~/data/courses'
 
 /**
@@ -18,7 +19,10 @@ if (!course) {
 const copy = {
   training: { es: 'Formación', en: 'Training' },
   details: { es: 'Detalles del programa', en: 'Program details' },
-  next: { es: 'Consultar más información', en: 'Request more information' },
+  next: { es: 'Solicitar pensum y tarifas', en: 'Request syllabus and fees' },
+  whatsapp: { es: 'Preguntar por WhatsApp', en: 'Ask on WhatsApp' },
+  formHeading: { es: 'Reciba fechas de la próxima cohorte y tarifas', en: 'Receive next cohort dates and fees' },
+  formSubmit: { es: 'Solicitar información del diplomado', en: 'Request program information' },
   brochure: { es: 'Folleto de la edición 2025 (PDF)', en: '2025 edition brochure (PDF, in Spanish)' },
   duration: { es: 'Duración', en: 'Duration' },
   mode: { es: 'Modalidad', en: 'Format' },
@@ -35,6 +39,8 @@ const copy = {
 const hours = (h: number, n: number) => (lang.value === 'en' ? `${h} hours, ${n} sessions` : `${h} horas, ${n} sesiones`)
 const audienceOf = (name: string) => (lang.value === 'en' ? `Who the ${name.toLowerCase()} is for` : `A quién se dirige el ${name.toLowerCase()}`)
 const modulesOf = (name: string) => (lang.value === 'en' ? `Modules of the ${name.toLowerCase()}` : `Módulos del ${name.toLowerCase()}`)
+const waText = `Hola, quiero información, fechas y tarifas del ${course.name.es}.`
+const waHref = `${company.whatsapp.href}?text=${encodeURIComponent(waText)}`
 
 usePageSeo({ title: tr(course.seo.title), description: tr(course.seo.description) })
 useCoursesJsonLd([course])
@@ -59,10 +65,16 @@ if (course.faqs.length) {
     >
       <UiEnrolment class="course__status" />
       <div class="course__actions">
-        <UiButton :to="{ path: '/contacto', query: { asunto: 'formacion', programa: course.slug } }">{{ tr(copy.next) }}</UiButton>
+        <UiButton href="#solicitar">{{ tr(copy.next) }}</UiButton>
+        <UiButton :href="waHref" variant="outline" external>
+          <template #icon><MessageCircle aria-hidden="true" /></template>
+          {{ tr(copy.whatsapp) }}
+        </UiButton>
         <a v-if="course.brochure" :href="course.brochure" class="link course__pdf" target="_blank" rel="noopener"><Download aria-hidden="true" />{{ tr(copy.brochure) }}</a>
       </div>
     </PageHeader>
+
+    <TrustStrip />
 
     <section class="course section" :aria-label="tr(copy.details)">
       <div class="frame grid-page course__grid">
@@ -113,7 +125,15 @@ if (course.faqs.length) {
       </div>
     </section>
 
-    <ContactBand :title="tr(copy.band)" :text="tr(copy.bandText)" :action="tr(copy.next)" :to="{ path: '/contacto', query: { asunto: 'formacion', programa: course.slug } }" />
+    <InlineQuoteSection
+      :title="tr(copy.band)"
+      :text="tr(copy.bandText)"
+      :preset-service="`programa:${course.slug}`"
+      :form-heading="tr(copy.formHeading)"
+      :submit-label="tr(copy.formSubmit)"
+      :whatsapp-text="waText"
+      :form-name="`diplomado_${course.slug}`"
+    />
   </div>
 </template>
 

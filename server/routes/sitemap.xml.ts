@@ -1,11 +1,12 @@
 import { services, modes } from '~~/app/data/services'
 import { news } from '~~/app/data/news'
 import { courses } from '~~/app/data/courses'
+import { guides } from '~~/app/data/guides'
 
 // Built from the same data as the pages, so a new service or post is listed
 // automatically. The internal page (/intranet) is intentionally left out.
 const staticPaths = [
-  '/', '/portafolio-de-servicios', '/cursos-y-formaciones', '/clientes', '/actualidad',
+  '/', '/portafolio-de-servicios', '/cursos-y-formaciones', '/clientes', '/actualidad', '/guias',
   '/empresa', '/empresa/equipo', '/empresa/sistema-de-gestion-integrado', '/contratistas', '/contacto', '/pqrs',
   '/accesibilidad', '/politica-de-cookies',
 ]
@@ -24,6 +25,7 @@ export default defineEventHandler((event) => {
     ...courses.map((c) => ({ path: `/cursos-y-formaciones/${c.slug}` })),
     ...modes.flatMap((m) => [{ path: `/servicios/${m.id}` }, ...services.map((s) => ({ path: `/servicios/${m.id}/${s.slug}` }))]),
     ...news.map((n) => ({ path: `/actualidad/${n.slug}`, lastmod: n.date })),
+    ...guides.map((g) => ({ path: `/guias/${g.slug}`, lastmod: g.date })),
   ]
   const urls = entries
     .flatMap((e) => langs.map((lang) => {

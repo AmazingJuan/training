@@ -5,10 +5,26 @@ import { courses } from '~/data/courses'
 import { services } from '~/data/services'
 
 /**
- * Single-step quotation and inquiry form for /contacto.
- * Pre-selects the service or diploma program from the URL query (`asunto`,
- * `linea`, `programa`) without inserting extra blocks after hydration (CLS = 0).
+ * Single-step quotation and inquiry form for /contacto and commercial landing pages.
+ * Pre-selects the service or diploma program from `presetService` or the URL query
+ * (`asunto`, `linea`, `programa`) without inserting extra blocks after hydration (CLS = 0).
  */
+const props = withDefaults(
+  defineProps<{
+    /** Pre-selected option value, e.g. 'programa:diplomado-gestion-de-activos' or 'linea:hseq'. */
+    presetService?: string
+    /** Custom heading for embedded landing pages. */
+    heading?: string
+    /** Custom submit button label. */
+    submitLabel?: string
+    /** Hide the service dropdown when embedded on a single-service/course landing page. */
+    hideServiceSelect?: boolean
+    /** Analytics label for generate_lead.form_name. */
+    formName?: string
+  }>(),
+  { formName: 'contacto', hideServiceSelect: false },
+)
+
 const route = useRoute()
 const { tr, lang } = useLang()
 
@@ -102,6 +118,10 @@ const form = reactive<ContactRequest>({
 })
 
 function applyQuery() {
+  if (props.presetService && serviceOptions.some((o) => o.value === props.presetService)) {
+    selectedValue.value = props.presetService
+    return
+  }
   const q = route.query
   const prog = String(q.programa ?? '')
   const linea = String(q.linea ?? '')
@@ -131,9 +151,9 @@ watch(selectedValue, (val) => {
   form.asunto = route.query.asunto === 'formacion' ? 'formacion' : opt.topic
   form.servicio = opt.value
   form.servicioTexto = opt.esLabel
-})
+}, { immediate: true })
 
-watch(() => route.query, applyQuery, { immediate: true })
+watch([() => route.query, () => props.presetService], applyQuery, { immediate: true })
 
 const errors = ref<ContactErrors>({})
 const status = ref<'idle' | 'sending' | 'sent' | 'failed'>('idle')
@@ -175,7 +195,7 @@ async function submit() {
   status.value = 'sending'
   try {
     await $fetch('/api/contacto', { method: 'POST', body: form })
-    trackEvent('generate_lead', { form_name: 'contacto', service: form.servicio || 'general' })
+    trackEvent('generate_lead', { form_name: props.formName, service: form.servicio || 'general' })
     status.value = 'sent'
     await nextTick()
     done.value?.focus()
@@ -204,7 +224,7 @@ function reset() {
     </div>
 
     <form v-else class="cform__form" novalidate @submit.prevent="submit">
-      <h2 class="subheading cform__heading">{{ tr(copy.heading) }}</h2>
+      <h2 class="subheading cform__heading">{{ props.heading ?? tr(copy.heading) }}</h2>
 
       <div v-if="status === 'failed'" class="notice notice--error" role="alert">
         <CircleAlert aria-hidden="true" />
@@ -224,6 +244,7 @@ function reset() {
       </div>
 
       <UiField
+        v-if="!props.hideServiceSelect"
         v-model="selectedValue"
         :label="tr(copy.service)"
         name="servicio"
@@ -275,7 +296,7 @@ function reset() {
       <div class="cform__actions">
         <UiButton type="submit" :disabled="status === 'sending'">
           <template #icon><Send aria-hidden="true" /></template>
-          {{ status === 'sending' ? tr(copy.sending) : tr(copy.send) }}
+          {{ status === 'sending' ? tr(copy.sending) : (props.submitLabel ?? tr(copy.send)) }}
         </UiButton>
       </div>
     </form>

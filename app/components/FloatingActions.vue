@@ -1,27 +1,50 @@
 <script setup lang="ts">
 import { MessageCircle } from '@lucide/vue'
 import { company } from '~/data/company'
+import { courses } from '~/data/courses'
+import { findService } from '~/data/services'
 
 /**
- * WhatsApp, bottom right on every page. It waits until the visitor scrolls past
- * the opening, so it never covers the first screen; hidden means out of the tab
- * order too. Quotes go through the contact form ("Solicitar cotización").
+ * Floating WhatsApp button, always visible on public pages (hidden on /intranet)
+ * with a pre-filled message tailored to the diploma or service the visitor is viewing.
  */
+const route = useRoute()
 const { tr } = useLang()
-const copy = {
-  wa: { es: `Escribir por WhatsApp al ${company.whatsapp.display}`, en: `Message us on WhatsApp at +57 ${company.whatsapp.display}` },
-} satisfies Record<string, Loc>
 
-const { y } = useWindowScroll()
-const showWa = ref(false)
-onMounted(() => {
-  watchEffect(() => { showWa.value = y.value > window.innerHeight * 0.5 })
+const hidden = computed(() => route.path.includes('/intranet'))
+
+const waHref = computed(() => {
+  const path = route.path.replace(/^\/en(?=\/|$)/, '') || '/'
+  const courseMatch = path.match(/^\/cursos-y-formaciones\/([^/]+)/)
+  if (courseMatch) {
+    const c = courses.find((x) => x.slug === courseMatch[1])
+    if (c) return `${company.whatsapp.href}?text=${encodeURIComponent(`Hola, quiero información, fechas y tarifas del ${c.name.es}.`)}`
+  }
+  const lineMatch = path.match(/^\/(?:portafolio-de-servicios|servicios\/(?:auditoria|consultoria|formacion))\/([^/]+)/)
+  if (lineMatch) {
+    const s = findService(lineMatch[1]!)
+    if (s) return `${company.whatsapp.href}?text=${encodeURIComponent(`Hola, quiero solicitar una cotización sobre ${s.name.es}.`)}`
+  }
+  return `${company.whatsapp.href}?text=${encodeURIComponent('Hola, escribo desde el sitio web de Training Corporation.')}`
 })
+
+const copy = {
+  label: { es: 'WhatsApp', en: 'WhatsApp' },
+  aria: { es: `Escribir por WhatsApp al ${company.whatsapp.display}`, en: `Message us on WhatsApp at +57 ${company.whatsapp.display}` },
+} satisfies Record<string, Loc>
 </script>
 
 <template>
-  <a :href="company.whatsapp.href" class="fab wa" :class="{ 'wa--hidden': !showWa }" :inert="!showWa ? true : undefined" target="_blank" rel="noopener" :aria-label="tr(copy.wa)">
+  <a
+    v-if="!hidden"
+    :href="waHref"
+    class="fab wa"
+    target="_blank"
+    rel="noopener"
+    :aria-label="tr(copy.aria)"
+  >
     <MessageCircle aria-hidden="true" />
+    <span class="wa__label">{{ tr(copy.label) }}</span>
   </a>
 </template>
 
@@ -34,22 +57,22 @@ onMounted(() => {
 }
 
 .wa {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 3.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 3.5rem;
   height: 3.5rem;
+  padding-inline: 0.875rem;
   border-radius: var(--radius-full);
   background: var(--color-azul);
   color: var(--color-blanco);
-  box-shadow: 0 10px 24px -10px rgb(0 90 140 / 0.5);
-  transition: opacity var(--duration-base) var(--ease-out), visibility var(--duration-base), transform var(--duration-base) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
-}
-
-.wa--hidden {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.75rem);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -8px rgb(0 90 140 / 0.55);
+  transition: transform var(--duration-base) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
 
 .wa:hover {
@@ -58,8 +81,23 @@ onMounted(() => {
 }
 
 .wa svg {
-  width: 1.625rem;
-  height: 1.625rem;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.wa__label {
+  display: none;
+}
+
+@media (width >= 48rem) {
+  .wa {
+    padding-inline: 1.125rem 1.25rem;
+  }
+
+  .wa__label {
+    display: inline;
+  }
 }
 
 @media print {

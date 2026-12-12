@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { Download } from '@lucide/vue'
+import { Download, MessageCircle } from '@lucide/vue'
 import { findService, services, modes, countOffers, servicePath, type ModeId } from '~/data/services'
-import { cases } from '~/data/company'
+import { cases, company } from '~/data/company'
 import { courses } from '~/data/courses'
+import { guidesForLine } from '~/data/guides'
 
 const route = useRoute()
 const service = findService(String(route.params.slug))
@@ -15,6 +16,12 @@ if (!service) {
 const copy = {
   services: { es: 'Servicios', en: 'Services' },
   proposal: { es: 'Solicitar cotización', en: 'Request a quotation' },
+  whatsapp: { es: 'WhatsApp directo', en: 'Direct WhatsApp' },
+  bandText: {
+    es: 'Cuéntenos la norma, el alcance y la fecha prevista. Le responderemos con una propuesta ajustada a su organización.',
+    en: 'Tell us the standard, scope and target timeline. We will reply with a proposal tailored to your organization.',
+  },
+  formHeading: { es: 'Solicite su cotización sin compromiso', en: 'Request your quotation' },
   frameworks: { es: 'Marco normativo', en: 'Regulatory framework' },
   pdf: { es: 'Portafolio completo (PDF)', en: 'Full portfolio (PDF, in Spanish)' },
   scope: { es: 'Alcance', en: 'Scope' },
@@ -23,6 +30,8 @@ const copy = {
   read: { es: 'Leer la publicación', en: 'Read the article' },
   training: { es: 'Formación', en: 'Training' },
   program: { es: 'Ver el programa', en: 'View the program' },
+  guide: { es: 'Guía técnica', en: 'Technical guide' },
+  readGuide: { es: 'Leer la guía', en: 'Read the guide' },
   others: { es: 'Otras líneas de servicio', en: 'Other service lines' },
   formerly: { es: 'antes', en: 'formerly' },
 } satisfies Record<string, Loc>
@@ -53,7 +62,10 @@ const bandTitle = computed(() => {
 
 const related = cases.filter((c) => c.line === service.slug)
 const course = courses.find((c) => c.line === service.slug)
+const lineGuides = guidesForLine(service.slug)
 const others = services.filter((s) => s.slug !== service.slug)
+const waText = `Hola, quiero solicitar una cotización sobre ${service.name.es}.`
+const waHref = `${company.whatsapp.href}?text=${encodeURIComponent(waText)}`
 
 usePageSeo({ title: tr(service.seo.title), description: tr(service.seo.description) })
 useServiceJsonLd(service, `/portafolio-de-servicios/${service.slug}`)
@@ -68,7 +80,13 @@ useServiceJsonLd(service, `/portafolio-de-servicios/${service.slug}`)
       tone="azul"
       :crumbs="[{ label: tr(copy.services), to: '/portafolio-de-servicios' }]"
     >
-      <UiButton :to="{ path: '/contacto', query: { asunto: 'cotizacion', linea: service.slug } }" variant="light">{{ tr(copy.proposal) }}</UiButton>
+      <div class="service-head__actions">
+        <UiButton href="#solicitar" variant="light">{{ tr(copy.proposal) }}</UiButton>
+        <UiButton :href="waHref" variant="ghost" external>
+          <template #icon><MessageCircle aria-hidden="true" /></template>
+          {{ tr(copy.whatsapp) }}
+        </UiButton>
+      </div>
       <template #aside>
         <aside class="norms" aria-labelledby="normas">
           <h2 id="normas" class="norms__title">{{ tr(copy.frameworks) }}</h2>
@@ -81,6 +99,8 @@ useServiceJsonLd(service, `/portafolio-de-servicios/${service.slug}`)
         </aside>
       </template>
     </PageHeader>
+
+    <TrustStrip />
 
     <section class="section" aria-labelledby="alcance">
       <div class="frame grid-page detail">
@@ -109,7 +129,7 @@ useServiceJsonLd(service, `/portafolio-de-servicios/${service.slug}`)
       </div>
     </section>
 
-    <section v-if="related.length || course" class="section" aria-labelledby="evidencia">
+    <section v-if="related.length || course || lineGuides.length" class="section" aria-labelledby="evidencia">
       <div class="frame">
         <h2 id="evidencia" class="heading evidence__title">{{ tr(copy.practice) }}</h2>
         <div class="evidence">
@@ -128,6 +148,12 @@ useServiceJsonLd(service, `/portafolio-de-servicios/${service.slug}`)
             <p class="muted">{{ courseFacts }}</p>
             <NuxtLinkLocale :to="`/cursos-y-formaciones/${course.slug}`" class="link">{{ tr(copy.program) }}</NuxtLinkLocale>
           </article>
+          <article v-for="g in lineGuides" :key="g.slug" class="ev">
+            <p class="ev__meta">{{ tr(copy.guide) }}</p>
+            <h3 class="ev__title">{{ tr(g.title) }}</h3>
+            <p class="muted">{{ tr(g.lede) }}</p>
+            <NuxtLinkLocale :to="`/guias/${g.slug}`" class="link">{{ tr(copy.readGuide) }}</NuxtLinkLocale>
+          </article>
         </div>
       </div>
     </section>
@@ -143,13 +169,27 @@ useServiceJsonLd(service, `/portafolio-de-servicios/${service.slug}`)
       </div>
     </nav>
 
-    <ContactBand :title="bandTitle" />
+    <InlineQuoteSection
+      :title="bandTitle"
+      :text="tr(copy.bandText)"
+      :preset-service="`linea:${service.slug}`"
+      :form-heading="tr(copy.formHeading)"
+      :submit-label="tr(copy.proposal)"
+      :whatsapp-text="waText"
+      :form-name="`servicio_${service.slug}`"
+    />
   </div>
 </template>
 
 <style scoped>
 .detail {
   row-gap: 3rem;
+}
+
+.service-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 .detail__context {

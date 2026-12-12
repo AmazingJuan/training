@@ -67,6 +67,7 @@ export const accessibilityNav: NavItem = { label: { es: 'Declaración de accesib
 
 export const secondaryNav: NavItem[] = [
   { label: { es: 'Todos los servicios', en: 'All services' }, to: '/portafolio-de-servicios' },
+  { label: { es: 'Guías técnicas', en: 'Technical guides' }, to: '/guias' },
   pqrsNav,
   contractorsNav,
   { label: { es: 'Sistema de Gestión Integrado', en: 'Integrated Management System' }, to: '/empresa/sistema-de-gestion-integrado' },
