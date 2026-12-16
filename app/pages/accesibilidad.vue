@@ -55,8 +55,7 @@ const copy = {
   limitsTitle: { es: 'Limitaciones conocidas', en: 'Known limitations' },
   limits: [
     { es: 'Los documentos PDF publicados (certificados, portafolios, boletines y manuales) son documentos de origen externo o escaneados y pueden no ser accesibles para lectores de pantalla. Si necesita uno en formato accesible, solicítelo por los canales indicados a continuación.', en: 'Published PDF documents (certificates, portfolios, newsletters and manuals) are externally produced or scanned and may not be accessible to screen readers. If you need one in an accessible format, please request it through the channels below.' },
-    { es: 'Los documentos y el video corporativo están disponibles únicamente en español.', en: 'Documents and the corporate video are available in Spanish only.' },
-    { es: 'El video corporativo se reproduce desde Vimeo y no cuenta con subtítulos.', en: 'The corporate video plays from Vimeo and does not have captions.' },
+    { es: 'Los documentos publicados están disponibles únicamente en español.', en: 'Published documents are available in Spanish only.' },
   ],
   reportTitle: { es: 'Reporte de barreras de accesibilidad', en: 'Reporting accessibility barriers' },
   report: {

@@ -30,8 +30,6 @@ const copy = {
   sgi: { es: 'Sistema de Gestión Integrado', en: 'Integrated Management System' },
   photoAlt: { es: 'Fachada del Edificio Colmena, sede administrativa en Medellín', en: 'Façade of the Colmena building, our administrative offices in Medellín' },
   caption: { es: 'Sede administrativa: Edificio Colmena, El Poblado, Medellín.', en: 'Administrative offices: Colmena building, El Poblado, Medellín.' },
-  video: { es: 'Video corporativo', en: 'Corporate video' },
-  videoLede: { es: 'Training Corporation en poco más de tres minutos.', en: 'Training Corporation in just over three minutes (in Spanish).' },
   purpose: { es: 'Propósito empresarial hacia 2030', en: 'Corporate purpose toward 2030' },
   values: { es: 'Valores', en: 'Values' },
   principles: { es: 'Principios', en: 'Principles' },
@@ -64,16 +62,6 @@ const copy = {
         </BrandRing>
       </template>
     </PageHeader>
-
-    <section class="section-sm" aria-labelledby="video">
-      <div class="frame grid-page film">
-        <div class="film__text">
-          <h2 id="video" class="subheading">{{ tr(copy.video) }}</h2>
-          <p class="film__lede">{{ tr(copy.videoLede) }}</p>
-        </div>
-        <CorporateVideo class="film__video" />
-      </div>
-    </section>
 
     <section class="section field-azul" aria-labelledby="proposito">
       <div class="frame grid-page purpose">
@@ -139,32 +127,6 @@ const copy = {
 </template>
 
 <style scoped>
-.film {
-  row-gap: 1.25rem;
-  align-items: end;
-}
-
-.film__text,
-.film__video {
-  grid-column: 1 / -1;
-}
-
-.film__lede {
-  margin-top: 0.5rem;
-  color: var(--color-pizarra);
-}
-
-@media (width >= 64rem) {
-  .film__text {
-    grid-column: 1 / span 4;
-    align-self: start;
-  }
-
-  .film__video {
-    grid-column: 5 / -1;
-  }
-}
-
 .sub-nav {
   display: flex;
   flex-wrap: wrap;
